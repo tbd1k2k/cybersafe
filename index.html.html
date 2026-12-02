@@ -1,0 +1,705 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CyberSafe</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--text:#edf4ff;--muted:#9db0ca;--cyan:#42d6d0;--blue:#5795ff;--green:#53d69a;--red:#ff7185;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17345a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;color:#06121f;background:linear-gradient(135deg,var(--cyan),#7de4c1);transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(1.06)}button.secondary{background:#203653;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#08111fe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.3px}.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#071323;font-size:20px}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button{background:transparent;color:var(--muted);padding:9px 12px}nav button.active,nav button:hover{background:#182b43;color:var(--text)}
+main{max-width:1180px;margin:auto;padding:32px 22px 70px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;padding:28px 0 38px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:1.8px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:12px 0 16px}.gradient{background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:17px;max-width:650px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero-art{min-height:260px;border:1px solid #315274;border-radius:28px;background:linear-gradient(145deg,#122944,#0d1a2c);display:grid;place-items:center;position:relative;overflow:hidden}.orb{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a4fff1,#42d6d0 25%,#235d88 60%,#10243b 72%);box-shadow:0 0 70px #42d6d055;font-size:76px}.orbit{position:absolute;width:260px;height:100px;border:1px solid #5bdedc77;border-radius:50%;transform:rotate(-28deg)}.orbit.two{transform:rotate(52deg);width:300px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}.stat,.card{background:linear-gradient(145deg,var(--panel),#0e1a2b);border:1px solid var(--line);border-radius:18px;padding:20px}.stat strong{display:block;font-size:26px}.stat span,.muted{color:var(--muted)}.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{margin:8px 0 22px}.section-head h2{font-size:30px;margin:4px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card h3{margin:0 0 8px;font-size:20px}.card p{color:var(--muted);margin:0 0 16px}.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:#18384a;color:var(--cyan);font-size:12px;font-weight:800;margin-bottom:12px}
+.drop{border:1px dashed #52708f;border-radius:16px;padding:25px;text-align:center;background:#0b1727}.drop input{display:block;margin:15px auto 0;max-width:100%;color:var(--muted)}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input{background:#081525;color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px;outline:none}.field input:focus{border-color:var(--cyan)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.notice{padding:12px 14px;border-radius:12px;background:#132c3a;border:1px solid #285466;color:#b9f7eb;margin-top:14px}.notice.error{background:#351d2a;border-color:#754052;color:#ffc1ca}.notice.warn{background:#352d1b;border-color:#756032;color:#ffe3a1}.quiz-question{font-size:19px;font-weight:800;margin:12px 0}.answers{display:grid;gap:9px;margin:16px 0}.answer{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1727;color:var(--text);text-align:left}.answer.selected{border-color:var(--cyan);background:#12313a}.answer.correct{border-color:var(--green);background:#123326}.answer.wrong{border-color:var(--red);background:#351d2a}.progress{height:8px;background:#22334a;border-radius:99px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0;transition:.3s}.lesson-list{display:grid;gap:12px}.lesson{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0b1727}.lesson strong{display:block;margin-bottom:5px}.pill{font-size:12px;color:var(--green);font-weight:800}.footer{border-top:1px solid var(--line);padding:24px 22px;text-align:center;color:var(--muted)}.small{font-size:12px;color:var(--muted)}.result{font-size:28px;font-weight:900;color:var(--cyan)}.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{padding:8px}}
+
+.auth-actions{display:flex;align-items:center;gap:9px}
+.user-chip{color:var(--cyan);font-weight:700;font-size:13px;min-width:0;overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.modal-backdrop{position:fixed;inset:0;background:#020812c9;z-index:20;display:none;place-items:center;padding:18px}
+.modal-backdrop.show{display:grid}
+.modal{width:min(440px,100%);background:#101d30;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 80px #0009}
+.modal h2{margin:0 0 5px}.modal p{color:var(--muted);margin:0 0 16px}
+.modal-close{float:right;background:#203653;color:var(--text);padding:6px 10px}
+.ai-fab{position:fixed;right:22px;bottom:22px;z-index:12;border-radius:999px;width:60px;height:60px;padding:0;font-size:24px;box-shadow:0 10px 35px #42d6d055}
+.ai-panel{position:fixed;right:22px;bottom:94px;width:min(370px,calc(100vw - 28px));height:470px;max-height:70vh;z-index:12;background:#101d30;border:1px solid #315274;border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 70px #000b}
+.ai-panel.open{display:flex}
+.ai-head{padding:14px 16px;background:#142943;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ai-head strong{display:block}.ai-head small{color:var(--muted)}
+.ai-messages{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px;flex:1}
+.ai-msg{padding:10px 12px;border-radius:13px;max-width:90%;white-space:pre-wrap;font-size:13px}
+.ai-msg.bot{background:#1a3049;align-self:flex-start}.ai-msg.user{background:#174b50;align-self:flex-end}
+.ai-compose{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px}
+.ai-compose input{min-width:0;flex:1;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.ai-compose button{padding:9px 13px}
+.ai-tools{display:flex;gap:6px}.ai-tools button{padding:5px 9px;font-size:12px}
+.ai-msg{overflow-wrap:anywhere;flex-shrink:0}.ai-msg.pending{color:var(--muted)}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}.ai-chips button{font-size:12px;padding:6px 9px}
+.ai-panel{height:520px;max-height:calc(100dvh - 120px)}
+@media(max-width:760px){.auth-actions{width:100%;justify-content:space-between}.nav{flex-wrap:wrap}}
+
+
+/* Access gate: the platform is hidden until a user signs in */
+body.auth-locked header, body.auth-locked main,
+body.auth-locked .ai-fab, body.auth-locked .ai-panel {display:none !important}
+body.auth-locked {overflow:hidden}
+body.auth-locked .modal-backdrop {display:grid !important;z-index:1000;background:#06101ff5}
+body.auth-locked #authClose {display:none}
+.auth-switch{display:flex;gap:8px;margin-top:10px}
+.auth-switch button{flex:1}
+
+.theme-select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;max-width:100%}.language-select{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}.appearance-controls{display:flex;gap:12px;flex-wrap:wrap}.auth-actions{flex-wrap:wrap;justify-content:flex-end}.nav{flex-wrap:wrap;gap:10px}.modal>.theme-select{margin:0 6px 14px 0}.confirm-delete{display:flex;align-items:center;gap:9px;margin:14px 0;color:var(--muted)}.danger{background:#b72f4b;color:#fff}.modal{max-height:calc(100dvh - 36px);overflow:auto}.ai-fab{z-index:1011}.ai-panel{z-index:1011}.ai-fab::after{content:'AI';position:absolute;right:-3px;bottom:-2px;background:var(--panel);color:var(--text);font-size:10px;padding:1px 4px;border-radius:5px;border:1px solid var(--line)}
+body.auth-locked .ai-fab{display:block!important}body.auth-locked .ai-panel.open{display:flex!important}body.auth-locked .ai-panel:not(.open){display:none!important}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f7fc;--panel:#fff;--panel2:#eaf1fa;--line:#c8d5e5;--text:#172a41;--muted:#52667d;--cyan:#007b79;--blue:#2567ce;--green:#16774e;--red:#b52549;--yellow:#855c09}
+[data-theme="light"] body{background:radial-gradient(circle at 80% 0%,#dbe9fa 0,transparent 38%),var(--bg)}[data-theme="light"] header{background:#f4f7fcef}[data-theme="light"] nav button.active,[data-theme="light"] nav button:hover{background:#dce9fa;color:var(--text)}[data-theme="light"] .stat,[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f4f8fd)}[data-theme="light"] .gradient{background:linear-gradient(90deg,#172a41,#007b79);background-clip:text;-webkit-background-clip:text;color:transparent}[data-theme="light"] button:not(.secondary):not(.answer):not(.danger):not(.modal-close):not(nav button){background:linear-gradient(135deg,#5ddbd4,#8ee8c2);color:#06121f}[data-theme="light"] button.secondary,[data-theme="light"] .modal-close{background:#e2ebf7;color:var(--text);border-color:var(--line)}[data-theme="light"] .drop,[data-theme="light"] .field input,[data-theme="light"] .lesson,[data-theme="light"] .answer,[data-theme="light"] .ai-compose input{background:#f5f8fd;color:var(--text)}[data-theme="light"] .tag{background:#d7f0ee;color:#006a68}[data-theme="light"] .notice{background:#e0f6ed;color:#155c45;border-color:#a5d9c6}[data-theme="light"] .notice.error,[data-theme="light"] .answer.wrong{background:#ffebef;color:#932340;border-color:#e9a0af}[data-theme="light"] .notice.warn{background:#fff3d8;color:#79520b;border-color:#e6d092}[data-theme="light"] .answer.correct{background:#dff5e6;color:#17633f}[data-theme="light"] .answer.selected{background:#e0f5f3}[data-theme="light"] .progress{background:#d9e4ef}[data-theme="light"] .modal,[data-theme="light"] .ai-panel{background:#fff;border-color:var(--line)}[data-theme="light"] .ai-head{background:#e7eff9}[data-theme="light"] .ai-msg.bot{background:#e8effa}[data-theme="light"] .ai-msg.user{background:#c9ece8}[data-theme="light"] .modal-backdrop{background:#233a5680}[data-theme="light"] body.auth-locked .modal-backdrop{background:#dce7f5f5}
+@media(max-width:760px){.auth-actions{justify-content:flex-start}.ai-panel{right:14px;bottom:86px;max-height:calc(100dvh - 100px)}.ai-fab{right:14px;bottom:14px}.modal{padding:18px 18px 70px}}
+</style>
+
+<header><div class="nav">
+  <button type="button" class="brand" id="brandHome" data-go="home" aria-label="CyberSafe — басты бет"><span class="logo" aria-hidden="true">◆</span><span>CyberSafe</span></button>
+  <nav aria-label="Басты мәзір">
+    <button class="active" data-tab="home">Басты бет</button>
+    <button data-tab="encrypt">Файлдарды қорғау</button>
+    <button data-tab="learn">Оқыту</button>
+    <button data-tab="quiz">Тест</button><button data-tab="phish">Фишинг симуляторы</button>
+    <button data-tab="results">Нәтижелер</button>
+    <button data-tab="profile">👤 Жеке кабинет</button>
+    <button data-tab="settings">⚙ Баптаулар</button>
+  </nav>
+  <div class="auth-actions"><select class="theme-select" aria-label="Тақырып"><option value="dark">🌙 Қара тақырып</option><option value="light">☀ Ақ тақырып</option></select><select class="language-select" aria-label="Language"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select>
+    <button id="profileShortcut" type="button" class="secondary profile-shortcut" data-go="profile" aria-label="Жеке кабинет"><span class="mini-avatar" aria-hidden="true"><img id="headerAvatar" alt="" hidden><span id="headerAvatarDefault">👤</span></span><span id="userChip" class="user-chip"></span></button>
+    <button class="secondary" id="loginOpen">Кіру</button>
+    <button id="registerOpen">Тіркелу</button>
+    <button class="secondary hidden" id="logoutBtn">Шығу</button>
+  </div>
+<div class="access-controls" role="group" aria-label="Қолжетімділік"><button type="button" class="secondary voice-toggle" aria-pressed="false">🔊 Дауыстық режим</button><button type="button" class="secondary voice-read">Бетті оқу</button><button type="button" class="secondary voice-stop">Оқуды тоқтату</button><span class="voice-status small" role="status"></span></div>
+</div></header>
+<main id="mainContent" tabindex="-1">
+<section id="home" class="section active">
+  <div class="hero">
+    <div><div class="eyebrow">Қауіпсіздік • Білім • Қорғаныс</div>
+      <h1>Цифрлық әлемде<br><span class="gradient">өзіңді қорға.</span></h1>
+      <p class="lead">CyberSafe — файлдарды AES-256-GCM алгоритмімен шифрлауға және киберқауіптерді тануды үйренуге арналған оқу платформасы.</p>
+      <div class="hero-actions"><button data-go="encrypt">Файлды шифрлау</button><button class="secondary" data-go="learn">Үйренуді бастау</button></div>
+    </div>
+    <div class="hero-art"><div class="orbit"></div><div class="orbit two"></div><div class="orb">🔐</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>AES-256</strong><span>Файлдарды шифрлау</span></div>
+    <div class="stat"><strong>5+</strong><span>Киберқауіпсіздік тақырыбы</span></div>
+    <div class="stat"><strong id="homeScore">0</strong><span>Жиналған ұпай</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="tag">01 / FILE ENCRYPTION</span><h3>Файлдарды шифрлау</h3><p>Файлды құпиясөз арқылы шифрлап, .enc форматында сақтаңыз. Кейін дұрыс құпиясөзбен қайта ашыңыз.</p><button data-go="encrypt">Ашу →</button></div>
+    <div class="card"><span class="tag">02 / LEARNING</span><h3>Киберқауіпсіздікті үйрену</h3><p>Фишинг, күшті құпиясөз және қауіпсіз интернет туралы қысқа сабақтарды оқыңыз.</p><button data-go="learn">Ашу →</button></div>
+  </div>
+</section>
+
+<section id="encrypt" class="section">
+  <div class="section-head"><div class="eyebrow">FILE ENCRYPTION SYSTEM</div><h2>Файлдарды қорғау</h2><p>Файлды таңдаңыз, құпиясөз енгізіңіз және шифрлаңыз немесе қайта ашыңыз.</p></div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">ENCRYPT</span><h3>Файлды шифрлау</h3><p>Файл браузер ішінде өңделеді. Серверге жіберілмейді.</p>
+      <div class="drop"><div style="font-size:30px">📁</div><strong>Шифрланатын файлды таңдаңыз</strong><input type="file" id="encryptFile" aria-label="Шифрланатын файлды таңдаңыз"></div>
+      <div class="field"><label for="encryptPass">Құпиясөз (кемінде 8 таңба)</label><input id="encryptPass" type="password" minlength="8" placeholder="Күшті құпиясөз енгізіңіз"></div>
+      <button id="encryptBtn">🔒 Шифрлау және жүктеу</button><div id="encryptMsg" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <span class="tag">DECRYPT</span><h3>Файлды қайта ашу</h3><p>CyberSafe арқылы жасалған .enc файлын таңдаңыз.</p>
+      <div class="drop"><div style="font-size:30px">🗂️</div><strong>Шифрланған файлды таңдаңыз</strong><input type="file" id="decryptFile" aria-label="Шифрланған файлды таңдаңыз" accept=".enc,.zip,application/octet-stream"></div>
+      <div class="field"><label for="decryptPass">Шифрлау кезінде қолданылған құпиясөз</label><input id="decryptPass" type="password" placeholder="Құпиясөзді енгізіңіз"></div>
+      <button id="decryptBtn">🔓 Файлды ашу және жүктеу</button><div id="decryptMsg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="notice warn">Маңызды: құпиясөзді ұмытпаңыз. Ол жоғалса, шифрланған файлды қалпына келтіру мүмкін емес. Бұл оқу прототипі; аса құпия деректерді қорғау үшін ұйымның тексерілген шешімдерін пайдаланыңыз.</div>
+</section>
+
+<section id="learn" class="section">
+  <div class="section-head"><div class="eyebrow">CYBER SECURITY LEARNING</div><h2>Киберқауіпсіздік сабақтары</h2><p>Негізгі қауіптерді танып, интернетте қауіпсіз әрекет етуді үйреніңіз.</p></div>
+  <div class="lesson-list">
+    <div class="lesson"><span class="pill">1-САБАҚ</span><strong>Фишинг дегеніміз не?</strong>Фишинг — жалған хат, хабарлама немесе сайт арқылы логин, құпиясөз және банк деректерін алдап алу әрекеті. Жіберушінің мекенжайын, сілтемені және хабарламадағы асықтыру белгілерін тексеріңіз.</div>
+    <div class="lesson"><span class="pill">2-САБАҚ</span><strong>Күшті құпиясөз</strong>Әр сервиске бөлек, ұзын әрі бірегей құпиясөз қолданыңыз. Құпиясөз менеджерін пайдаланып, мүмкін болса көп факторлы аутентификацияны қосыңыз.</div>
+    <div class="lesson"><span class="pill">3-САБАҚ</span><strong>Қауіпсіз сілтемелер</strong>Күмәнді қысқа сілтемелерге өтпеңіз. Домен атауын мұқият тексеріңіз. HTTPS болуы сайттың міндетті түрде сенімді екенін білдірмейді.</div>
+    <div class="lesson"><span class="pill">4-САБАҚ</span><strong>Файлдарды қорғау</strong>Белгісіз жіберушіден келген тіркемелерді ашпаңыз. Бағдарламаларды ресми көздерден жүктеңіз және маңызды файлдардың резервтік көшірмесін жасаңыз.</div>
+    <div class="lesson"><span class="pill">5-САБАҚ</span><strong>Құрылғыны жаңарту</strong>Операциялық жүйе мен қолданбаларды уақытында жаңартыңыз. Жаңартулар белгілі осалдықтарды түзетуі мүмкін.</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Фишингті анықтау мысалы</h3><p>«Сіздің университет аккаунтыңыз 10 минуттан кейін жабылады! Қазір мына сілтемеге кіріп, құпиясөзіңізді растаңыз» деген хат келді.</p><p><b style="color:var(--yellow)">Қауіпті белгілер:</b> асықтыру, қорқыту, құпиясөз сұрау және белгісіз сілтеме.</p><button data-go="quiz">Біліміңізді тексеру →</button></div>
+</section>
+
+<section id="quiz" class="section">
+  <div class="section-head"><div class="eyebrow">KNOWLEDGE CHECK</div><h2>Киберқауіпсіздік тесті</h2><p>Деңгейді таңдап, ұпай жинаңыз. <select id="lvl" aria-label="Деңгей" class="language-select"><option value="mix">Аралас (10 сұрақ)</option><option value="0">Жеңіл (8)</option><option value="1">Орташа (8)</option><option value="2">Күрделі (8)</option></select></p></div>
+  <div class="card" id="quizCard">
+    <div class="row"><span class="muted" id="qCount">1 / 5 сұрақ</span><span class="muted" style="text-align:right" id="qPoints">0 ұпай</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="quiz-question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="row"><button id="nextBtn" disabled>Келесі сұрақ →</button><button class="secondary" id="restartBtn">Қайта бастау</button></div>
+  </div>
+  <div class="card hidden" id="quizDone"><div class="eyebrow">TEST COMPLETED</div><h2>Тест аяқталды!</h2><div class="result" id="finalScore"></div><p class="muted" id="finalText"></p><button id="againBtn">Қайта тапсыру</button></div>
+</section>
+
+<section id="results" class="section">
+  <div class="section-head"><div class="eyebrow">YOUR PROGRESS</div><h2>Нәтижелер</h2><p>Осы браузерде сақталған тест нәтижелері.</p></div>
+  <div class="grid">
+    <div class="stat"><strong id="totalPoints">0</strong><span>Жалпы ұпай</span></div>
+    <div class="stat"><strong id="testsDone">0</strong><span>Аяқталған тест</span></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Соңғы нәтиже</h3><p id="lastResult" class="muted">Әзірге тест тапсырылған жоқ.</p><button class="secondary" id="clearResults">Нәтижелерді тазалау</button></div><div class="card" style="margin-top:16px"><h3>Нәтижелер графигі</h3><div id="chartBox"></div></div><div class="card" style="margin-top:16px"><h3>Жетістіктер</h3><div id="badges" class="grid"></div></div>
+</section>
+<section id="phish" class="section"><div class="section-head"><div class="eyebrow">PHISHING SIMULATOR</div><h2>Фишинг симуляторы</h2><p>Хабарламаны оқып, фишинг пе, сенімді ме — шешіңіз.</p></div>
+<div class="card" id="phCard"><div class="row"><span class="muted" id="phCount"></span><span class="muted" style="text-align:right" id="phScore"></span></div><div class="progress"><span id="phBar"></span></div>
+<div class="lesson" id="phMsg"></div><div class="row" id="phBtns" style="margin-top:14px"><button id="phY" class="secondary">🎣 Фишинг</button><button id="phN">✅ Сенімді</button></div><div id="phFb" aria-live="polite"></div><button id="phNext" class="hidden" style="margin-top:12px">Келесі →</button></div></section>
+<section id="profile" class="section">
+ <div class="section-head"><div class="eyebrow">ПРОФИЛЬ</div><h2>Жеке кабинет</h2><p>Аватарыңызды және өзіңіз туралы ақпаратты өзгертіңіз.</p></div>
+ <form id="profileForm" class="profile-layout">
+  <div class="card profile-photo-card"><div class="profile-avatar"><img id="profileAvatar" alt="" hidden><span id="profileAvatarDefault" aria-hidden="true">👤</span></div>
+   <h3>Профиль аватары</h3><p>JPG, PNG немесе WebP. 5 МБ дейін.</p>
+   <div class="field"><label for="avatarFile">Аватарды таңдау</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+   <button type="button" class="secondary" id="removeAvatar">Аватарды алып тастау</button>
+  </div>
+  <div class="card"><h3>Өзім туралы</h3><p>Барлық өрістер міндетті емес. Ақпарат тек осы браузерде сақталады. Мекенжай, телефон, құпиясөз сияқты жеке деректерді жазбаңыз.</p>
+   <div class="field"><label for="profileName">Көрсетілетін есім немесе лақап ат</label><input type="text" id="profileName" maxlength="50" placeholder="Лақап атыңыз" autocomplete="off"></div>
+   <div class="field"><label for="profileInterests">Қызығушылықтар</label><input type="text" id="profileInterests" maxlength="120" placeholder="Мысалы: бағдарламалау, музыка" autocomplete="off"></div>
+   <div class="field"><label for="profileBio">Қысқаша өзіңіз туралы</label><textarea id="profileBio" maxlength="300" rows="4" placeholder="Өзіңіз туралы бірнеше сөз"></textarea></div>
+   <div class="field"><label for="profileEmail">Электрондық пошта</label><input id="profileEmail" type="email" readonly autocomplete="off"></div>
+   <div class="profile-buttons"><button type="submit" id="saveProfile">Профильді сақтау</button><button type="button" class="secondary" id="resetProfile">Өзгерістерден бас тарту</button><button type="button" class="secondary" data-go="settings">⚙ Баптаулар</button></div>
+   <div id="profileMsg" role="status" aria-live="polite"></div>
+  </div>
+ </form>
+</section>
+<section id="settings" class="section">
+  <div class="section-head"><div class="eyebrow">БАПТАУЛАР</div><h2>Аккаунт баптаулары</h2><p>Аккаунтыңыз бен сайт көрінісін басқарыңыз.</p></div>
+  <div class="card" style="margin-bottom:16px"><h3>Сыртқы көрініс</h3><p>Тақырып пен тілді таңдаңыз.</p><div class="appearance-controls"><select class="theme-select" aria-label="Тақырып"><option value="dark">🌙 Қара тақырып</option><option value="light">☀ Ақ тақырып</option></select><select class="language-select" aria-label="Language"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></div></div>
+  <div class="grid"><div class="card"><h3>Құпиясөзді ауыстыру</h3><p>Жаңа құпиясөз орнату үшін ағымдағы құпиясөзді енгізіңіз.</p>
+  <form id="changeForm"><div class="field"><label for="oldPass">Ағымдағы құпиясөз</label><input id="oldPass" type="password" autocomplete="current-password" required></div><div class="field"><label for="newPass">Жаңа құпиясөз</label><input id="newPass" type="password" autocomplete="new-password" required minlength="8"></div><div class="field"><label for="newPassConfirm">Жаңа құпиясөзді қайталаңыз</label><input id="newPassConfirm" type="password" autocomplete="new-password" required minlength="8"></div><button id="changePassBtn" type="submit">Құпиясөзді сақтау</button><div id="changeMsg" aria-live="polite"></div></form></div>
+  <div class="card"><h3>Аккаунтты жою</h3><p>Аккаунт пен оған тиесілі тест нәтижелері осы браузерден біржола жойылады. Жүктеп алған файлдарыңыз жойылмайды.</p><form id="deleteForm"><div class="field"><label for="deletePass">Ағымдағы құпиясөз</label><input id="deletePass" type="password" autocomplete="current-password" required></div><label class="confirm-delete"><input type="checkbox" id="confirmDelete" required> Аккаунтымды жоюды растаймын.</label><button id="deleteAccountBtn" class="danger" type="submit">Аккаунтты біржола жою</button><div id="deleteMsg" aria-live="polite"></div></form></div></div>
+  <div class="card" style="margin-top:16px"><h3>Көмек керек пе?</h3><p>CyberSafe көмекшісі сайтты пайдалану және қателерді шешу бойынша кеңес береді.</p><button id="settingsHelp">🤖 Көмекшіні ашу</button></div>
+</section>
+</main>
+
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="modal"><select class="theme-select" aria-label="Тақырып"><option value="dark">🌙 Қара тақырып</option><option value="light">☀ Ақ тақырып</option></select><select class="language-select" aria-label="Language"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select>
+  <button class="modal-close" id="authClose">✕</button>
+  <div class="access-controls" role="group" aria-label="Қолжетімділік"><button type="button" class="secondary voice-toggle" aria-pressed="false">🔊 Дауыстық режим</button><button type="button" class="secondary voice-read">Бетті оқу</button><button type="button" class="secondary voice-stop">Оқуды тоқтату</button><span class="voice-status small" role="status"></span></div><div class="eyebrow">CYBERSAFE ACCOUNT</div><h2 id="authTitle">Жүйеге кіру</h2>
+  <p id="authSubtitle">Аккаунтыңызға кіріңіз немесе жаңа аккаунт ашыңыз.</p>
+  <div class="field"><label for="authEmail">Электрондық пошта</label><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="username"></div>
+  <div class="field"><label for="authPassword">Құпиясөз</label><input id="authPassword" type="password" placeholder="Кемінде 8 таңба" autocomplete="current-password"></div>
+  <div class="field hidden" id="authConfirmField"><label for="authConfirm">Құпиясөзді қайталаңыз</label><input id="authConfirm" type="password" placeholder="Құпиясөзді қайта енгізіңіз" autocomplete="new-password"></div>
+  <div id="authError" role="alert" class="small" style="color:var(--red);min-height:20px"></div>
+  <button id="authSubmit" style="width:100%">Кіру</button>
+  <div class="auth-switch"><button type="button" class="secondary" id="switchLogin">Кіру</button><button type="button" class="secondary" id="switchRegister">Тіркелу</button></div>
+  <p class="small" style="margin-top:12px">Демо-нұсқа: аккаунт осы браузерде сақталады, сондықтан нақты құпиясөзіңізді қолданбаңыз. Нақты жария сайт үшін серверлік авторизация қажет.</p>
+ </div>
+</div>
+<button class="ai-fab" id="aiToggle" aria-label="ИИ көмекшіні ашу">🤖</button>
+<div class="ai-panel" id="aiPanel" role="region" aria-label="CyberSafe AI">
+ <div class="ai-head"><div><strong>CyberSafe AI</strong><small id="aiStatus">Киберқауіпсіздік көмекшісі</small></div><div class="ai-tools"><button class="secondary" id="aiClear">Тазалау</button><button class="secondary" id="aiClose" aria-label="Жабу">✕</button></div></div>
+ <div class="ai-messages" id="aiMessages" aria-live="polite"><div class="ai-msg bot">Сәлем! Мен CyberSafe көмекшісімін. Сайтқа кіру, тіркелу, баптаулар, файлдарды қорғау немесе киберқауіпсіздік туралы сұраңыз. Құпиясөзді чатқа жазбаңыз.</div></div>
+ <div class="ai-chips" id="aiChips"><button class="secondary">Фишингті қалай танимын?</button><button class="secondary">Күшті құпиясөз қандай?</button><button class="secondary">Аккаунтым бұзылды</button><button class="secondary">Сайтта қате шықты</button><button class="secondary">Құпиясөзді ауыстыру</button></div>
+ <div class="small" style="padding:0 12px 6px">Чатқа құпия деректерді жазбаңыз. Онлайн режимде хабарламалар ИИ сервисіне жіберіледі.</div><div class="ai-compose"><input aria-label="Сұрағыңызды жазыңыз..." id="aiInput" placeholder="Сұрағыңызды жазыңыз..." maxlength="3000"><button id="aiSend">Жіберу</button></div>
+</div>
+
+<footer class="footer">© 2026 CyberSafe • Оқу мақсатындағы киберқауіпсіздік платформасы</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button[data-tab]')];
+function showTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='results')renderResults();window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+
+function msg(el,text,type=''){el.className='notice '+type;el.textContent=text;}
+// Файлды сақтау. Кейбір орталар .enc кеңейтімін қабылдамайды, ондайда файл ZIP ішіне салынады.
+const hosted=!!(window.claude&&window.claude.use);
+const saver=hosted?window.claude.use('downloads'):null;
+const allowedExt=/\.(gif|png|jpe?g|webp|mp4|webm|txt|json|md|docx|pptx|epub|csv|ttf|html|svg|pdf|xlsx|zip|fig)$/i;
+const crcTable=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+function crc32(d){let c=0xffffffff;for(let i=0;i<d.length;i++)c=crcTable[(c^d[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function makeZip(name,data){
+ const n=new TextEncoder().encode(name),crc=crc32(data),size=data.length;
+ const local=new DataView(new ArrayBuffer(30)),central=new DataView(new ArrayBuffer(46)),end=new DataView(new ArrayBuffer(22));
+ local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x800,true);local.setUint16(12,33,true);local.setUint32(14,crc,true);local.setUint32(18,size,true);local.setUint32(22,size,true);local.setUint16(26,n.length,true);
+ central.setUint32(0,0x02014b50,true);central.setUint16(4,20,true);central.setUint16(6,20,true);central.setUint16(8,0x800,true);central.setUint16(14,33,true);central.setUint32(16,crc,true);central.setUint32(20,size,true);central.setUint32(24,size,true);central.setUint16(28,n.length,true);
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,1,true);end.setUint16(10,1,true);end.setUint32(12,46+n.length,true);end.setUint32(16,30+n.length+size,true);
+ return new Blob([local,n,data,central,n,end]);
+}
+function unwrapZip(d){
+ if(!(d[0]===0x50&&d[1]===0x4b&&d[2]===3&&d[3]===4))return d;
+ const v=new DataView(d.buffer,d.byteOffset,d.byteLength),size=v.getUint32(18,true),start=30+v.getUint16(26,true)+v.getUint16(28,true);
+ if(v.getUint16(8,true)!==0)throw new Error('zip');
+ return d.slice(start,start+size);
+}
+async function saveFile(bytes,name){
+ if(!hosted){
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return name;
+ }
+ const downloads=await saver;
+ if(!downloads)throw {code:'unavailable'};
+ const direct=allowedExt.test(name),filename=direct?name:name+'.zip';
+ await downloads.save({filename,data:direct?new Blob([bytes]):makeZip(name,bytes)});
+ return filename;
+}
+function saveError(e){return e&&e.code==='declined'?'Сақтау тоқтатылды. Қайта басып көріңіз.':e&&e.code==='rate_limited'?'Сәл күтіп, қайта басып көріңіз.':'Бұл жерде файлды сақтау мүмкін болмады. Сайтты компьютердегі браузерден ашыңыз.';}
+const enc=new TextEncoder(), dec=new TextDecoder();
+async function deriveKey(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+document.getElementById('encryptBtn').addEventListener('click',async()=>{
+ const file=document.getElementById('encryptFile').files[0],pass=document.getElementById('encryptPass').value,box=document.getElementById('encryptMsg');
+ if(!file)return msg(box,'Алдымен файл таңдаңыз.','error');if(pass.length<8)return msg(box,'Құпиясөз кемінде 8 таңбадан тұруы керек.','error');
+ const btn=document.getElementById('encryptBtn');btn.disabled=true;btn.textContent='Шифрланып жатыр...';
+ try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(pass,salt),plain=await file.arrayBuffer(),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+ const nameBytes=enc.encode(file.name);if(nameBytes.length>65535)throw new Error('Файл атауы тым ұзын.');
+ const header=new Uint8Array(4+16+12+2+nameBytes.length);header.set([67,83,70,49],0);header.set(salt,4);header.set(iv,20);header[32]=nameBytes.length>>8;header[33]=nameBytes.length&255;header.set(nameBytes,34);
+ const out=new Uint8Array(header.length+cipher.byteLength);out.set(header);out.set(new Uint8Array(cipher),header.length);
+ let saved;try{saved=await saveFile(out,file.name+'.enc')}catch(e){msg(box,saveError(e),'error');return}msg(box,'Сәтті шифрланды! Жүктелген файл: '+saved,'');
+ }catch(e){msg(box,'Шифрлау қатесі: '+e.message,'error')}finally{btn.disabled=false;btn.textContent='🔒 Шифрлау және жүктеу';}
+});
+document.getElementById('decryptBtn').addEventListener('click',async()=>{
+ const file=document.getElementById('decryptFile').files[0],pass=document.getElementById('decryptPass').value,box=document.getElementById('decryptMsg');
+ if(!file)return msg(box,'Алдымен .enc файлын таңдаңыз.','error');if(!pass)return msg(box,'Құпиясөзді енгізіңіз.','error');
+ const btn=document.getElementById('decryptBtn');btn.disabled=true;btn.textContent='Ашылып жатыр...';
+ try{const data=unwrapZip(new Uint8Array(await file.arrayBuffer()));if(data.length<50||String.fromCharCode(...data.slice(0,4))!=='CSF1')throw new Error('Файл форматы CyberSafe форматына сәйкес емес.');
+ const salt=data.slice(4,20),iv=data.slice(20,32),len=(data[32]<<8)|data[33];if(data.length<34+len+16)throw new Error('Файл толық емес.');
+ const name=dec.decode(data.slice(34,34+len)),cipher=data.slice(34+len),key=await deriveKey(pass,salt),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);
+ let saved;try{saved=await saveFile(new Uint8Array(plain),name||'decrypted-file')}catch(e){msg(box,saveError(e),'error');return}msg(box,'Файл сәтті ашылды. Жүктелген файл: '+saved,'');
+ }catch(e){msg(box,'Файл ашылмады. Құпиясөз қате немесе файл бүлінген.','error')}finally{btn.disabled=false;btn.textContent='🔓 Файлды ашу және жүктеу';}
+});
+
+const questions=[
+ {q:'Фишинг дегеніміз не?',a:['Компьютерді тазалау','Жалған хабарламамен жеке деректерді алдау арқылы алу','Файлдарды архивтеу','Интернет жылдамдығын арттыру'],c:1,why:'Фишинг — қолданушыны алдап, құпия ақпаратты алуға бағытталған шабуыл.'},
+ {q:'Күшті құпиясөзге қайсысы жақсы мысал?',a:['12345678','password','Әр сервиске бөлек ұзын әрі бірегей құпиясөз','Туған күн'],c:2,why:'Ұзын, бірегей құпиясөзді әр сервиске бөлек қолданған дұрыс.'},
+ {q:'Күмәнді хаттағы сілтемені көрсеңіз не істейсіз?',a:['Бірден басамын','Достарыма жіберемін','Жіберушіні және доменді тексеріп, күмән болса ашпаймын','Құпиясөзімді енгіземін'],c:2,why:'Сілтемені ашпай тұрып жіберуші мен доменді тексеріңіз.'},
+ {q:'AES алгоритмі не үшін қолданылады?',a:['Файлды шифрлау','Экран жарықтығын арттыру','Интернетке қосылу','Вирус жасау'],c:0,why:'AES — симметриялық шифрлау стандарты.'},
+ {q:'Екі факторлы аутентификацияның мақсаты қандай?',a:['Компьютерді жылдамдату','Қосымша растау арқылы аккаунтты қорғау','Файл көлемін азайту','Жарнама көрсету'],c:1,why:'2FA құпиясөзден бөлек екінші растау факторын талап етеді.'}
+];
+let qi=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+const memory={};
+const store={
+ get(k){try{return localStorage.getItem(k)}catch{return memory[k]??null}},
+ set(k,v){try{localStorage.setItem(k,v)}catch{memory[k]=v}},
+ remove(k){try{localStorage.removeItem(k)}catch{delete memory[k]}}
+};
+function resultKey(user=store.get('cybersafeCurrentUser')){return user?'cybersafeResults:'+user:null;}
+function getResults(){try{const a=JSON.parse((resultKey()&&store.get(resultKey()))||'[]');return Array.isArray(a)?a:[]}catch{return []}}
+function renderQ(){answered=false;$('quizCard').classList.remove('hidden');$('quizDone').classList.add('hidden');$('qCount').textContent=(qi+1)+' / '+questions.length+' сұрақ';$('qPoints').textContent=Math.round(score)+' ұпай';$('progressBar').style.width=(qi/questions.length*100)+'%';$('nextBtn').textContent=qi===questions.length-1?'Нәтижені көру →':'Келесі сұрақ →';$('question').textContent=questions[qi].q;$('feedback').innerHTML='';$('nextBtn').disabled=true;$('answers').innerHTML='';questions[qi].a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+') '+a;b.addEventListener('click',()=>choose(i,b));$('answers').appendChild(b);});}
+function choose(i,button){if(answered)return;answered=true;const q=questions[qi];[...$('answers').children].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');});if(i===q.c){score+=(q.pts||20);button.classList.add('correct');$('feedback').innerHTML='<div class="notice">Дұрыс! '+q.why+'</div>';}else{button.classList.add('wrong');$('feedback').innerHTML='<div class="notice error">Қате жауап. '+q.why+'</div>';} $('qPoints').textContent=Math.round(score)+' ұпай';$('nextBtn').disabled=false;}
+function finish(){score=Math.round(score);$('quizCard').classList.add('hidden');$('quizDone').classList.remove('hidden');$('finalScore').textContent=score+' / 100 ұпай';$('finalText').textContent=score>=80?'Өте жақсы! Киберқауіпсіздік негіздерін жақсы меңгергенсіз.':score>=60?'Жақсы нәтиже! Сабақтарды қайталап, біліміңізді бекітіңіз.':'Сабақтарды оқып, тестті қайта тапсырып көріңіз.';const arr=getResults();arr.push({score,date:new Date().toLocaleString('kk-KZ'),level:window.curLevel||'mix',t:Date.now()});if(resultKey())store.set(resultKey(),JSON.stringify(arr));renderResults();}
+function restart(){qi=0;score=0;renderQ();}
+$('nextBtn').addEventListener('click',()=>{if(qi<questions.length-1){qi++;renderQ()}else finish()});$('restartBtn').addEventListener('click',restart);$('againBtn').addEventListener('click',restart);
+function renderResults(){const arr=getResults();const total=arr.reduce((s,x)=>s+x.score,0);$('totalPoints').textContent=total;$('testsDone').textContent=arr.length;$('homeScore').textContent=total;$('lastResult').textContent=arr.length?arr[arr.length-1].score+' / 100 ұпай — '+arr[arr.length-1].date:'Әзірге тест тапсырылған жоқ.';}
+let clearTimer=null;
+$('clearResults').addEventListener('click',()=>{
+ const b=$('clearResults'),reset=()=>{clearTimeout(clearTimer);clearTimer=null;b.textContent='Нәтижелерді тазалау';};
+ if(!clearTimer){b.textContent='Өшіру үшін қайта басыңыз';clearTimer=setTimeout(reset,4000);return;}
+ reset();if(resultKey())store.remove(resultKey());renderResults();
+});
+renderQ();renderResults();
+
+// Demo account authorization: accounts are stored only in this browser, passwords as salted PBKDF2 hashes.
+// Do not use this local-only implementation for real personal or production accounts.
+const authModal=document.getElementById('authModal');
+let authMode='login';
+function openAuth(mode){authMode=mode;$('authConfirmField').classList.toggle('hidden',mode!=='register');$('authPassword').autocomplete=mode==='register'?'new-password':'current-password';$('authPassword').value='';$('authConfirm').value='';document.getElementById('authTitle').textContent=mode==='login'?'Жүйеге кіру':'Тіркелу';document.getElementById('authSubmit').textContent=mode==='login'?'Кіру':'Тіркелу';document.getElementById('authSubtitle').textContent=mode==='login'?'Аккаунтыңызға кіріңіз.':'Жаңа аккаунт жасаңыз.';document.getElementById('authError').textContent='';authModal.classList.add('show');}
+function closeAuth(){
+ if(!store.get('cybersafeCurrentUser')) return;
+ authModal.classList.remove('show');
+}
+function getUsers(){try{return JSON.parse(store.get('cybersafeUsers')||'{}')}catch{return {}}}
+let chatOwner=null;
+function updateAuthUI(){
+ const user=store.get('cybersafeCurrentUser');
+ if(user!==chatOwner){setTimeout(()=>{resetChat();aiPanel.classList.remove('open');},0);chatOwner=user;restart();showTab('home');}
+ if(user&&store.get('cybersafeResults')!==null){if(store.get(resultKey(user))===null)store.set(resultKey(user),store.get('cybersafeResults'));store.remove('cybersafeResults');}
+ renderResults();
+ for(const id of ['oldPass','newPass','newPassConfirm','deletePass'])$(id).value='';
+ $('confirmDelete').checked=false;
+ for(const id of ['changeMsg','deleteMsg']){$(id).textContent='';$(id).className='';}
+ document.body.classList.toggle('auth-locked',!user);
+ document.getElementById('userChip').textContent=user?'👤 '+user:'';
+ document.getElementById('loginOpen').classList.toggle('hidden',!!user);
+ document.getElementById('registerOpen').classList.toggle('hidden',!!user);
+ document.getElementById('logoutBtn').classList.toggle('hidden',!user);
+ if(!user){authModal.classList.add('show');openAuth('login');}
+ else {authModal.classList.remove('show');}
+ document.dispatchEvent(new Event('cybersafe-auth-change'));
+}
+document.getElementById('loginOpen').addEventListener('click',()=>openAuth('login'));
+document.getElementById('registerOpen').addEventListener('click',()=>openAuth('register'));
+document.getElementById('authClose').addEventListener('click',closeAuth);
+authModal.addEventListener('click',e=>{if(e.target===authModal && store.get('cybersafeCurrentUser'))closeAuth()});
+document.getElementById('switchLogin').addEventListener('click',()=>openAuth('login'));
+document.getElementById('switchRegister').addEventListener('click',()=>openAuth('register'));
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+ store.remove('cybersafeCurrentUser');
+ $('authPassword').value='';
+ updateAuthUI();
+});
+const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hashPassword(pass,saltHex){
+ const salt=new Uint8Array(saltHex.match(/../g).map(h=>parseInt(h,16)));
+ const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
+ return toHex(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,256));
+}
+async function submitAuth(){
+ const btn=$('authSubmit');if(btn.disabled)return;
+ const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPassword').value,err=$('authError'),mode=authMode;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Дұрыс электрондық пошта енгізіңіз.';return}
+ if(pass.length<8){err.textContent='Құпиясөз кемінде 8 таңба болуы керек.';return}
+ if(mode==='register'&&pass!==$('authConfirm').value){err.textContent='Құпиясөздер сәйкес келмейді.';return}
+ btn.disabled=true;
+ try{
+  const users=getUsers(),record=users[email];
+  if(mode==='register'){
+   if(record){err.textContent='Бұл пошта тіркелген. Жүйеге кіріңіз.';return}
+   const salt=toHex(crypto.getRandomValues(new Uint8Array(16)));
+   users[email]={salt,hash:await hashPassword(pass,salt)};store.set('cybersafeUsers',JSON.stringify(users));
+  }else if(!record||await hashPassword(pass,record.salt)!==record.hash){err.textContent='Пошта немесе құпиясөз қате.';return}
+  store.set('cybersafeCurrentUser',email);$('authPassword').value='';$('authConfirm').value='';updateAuthUI();
+ }catch(e){err.textContent='Бұл браузерде кіру орындалмады. Сайтты HTTPS арқылы немесе жаңа браузерден ашыңыз.';}
+ finally{btn.disabled=false;}
+}
+$('authSubmit').addEventListener('click',submitAuth);
+['authEmail','authPassword','authConfirm'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth()}));
+updateAuthUI();
+let accountBusy=false;
+$('changeForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(accountBusy)return;const user=store.get('cybersafeCurrentUser'),old=$('oldPass').value,next=$('newPass').value,box=$('changeMsg');
+ if(!user)return;if(next.length<8)return msg(box,'Құпиясөз кемінде 8 таңба болуы керек.','error');
+ if(next!==$('newPassConfirm').value)return msg(box,'Құпиясөздер сәйкес келмейді.','error');
+ if(old===next)return msg(box,'Жаңа құпиясөз бұрынғысынан өзгеше болуы керек.','error');
+ accountBusy=true;$('changePassBtn').disabled=true;
+ try{const users=getUsers(),record=users[user];if(!record||await hashPassword(old,record.salt)!==record.hash)return msg(box,'Ағымдағы құпиясөз қате.','error');
+ const salt=toHex(crypto.getRandomValues(new Uint8Array(16))),hash=await hashPassword(next,salt);if(store.get('cybersafeCurrentUser')!==user)return;
+ users[user]={...record,salt,hash};store.set('cybersafeUsers',JSON.stringify(users));$('changeForm').reset();msg(box,'Құпиясөз сәтті ауыстырылды.');
+ }catch{msg(box,'Операция орындалмады. Қайта көріңіз.','error')}finally{accountBusy=false;$('changePassBtn').disabled=false;}
+});
+$('deleteForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(accountBusy)return;const user=store.get('cybersafeCurrentUser'),box=$('deleteMsg');if(!user||!$('confirmDelete').checked)return;
+ accountBusy=true;$('deleteAccountBtn').disabled=true;
+ try{const users=getUsers(),record=users[user];if(!record||await hashPassword($('deletePass').value,record.salt)!==record.hash)return msg(box,'Ағымдағы құпиясөз қате.','error');
+ if(store.get('cybersafeCurrentUser')!==user)return;delete users[user];store.set('cybersafeUsers',JSON.stringify(users));store.remove(resultKey(user));store.remove('cybersafeProfile:'+user);store.remove('cybersafeCurrentUser');$('authEmail').value='';$('deleteForm').reset();updateAuthUI();$('authError').textContent='Аккаунт жойылды.';
+ }catch{msg(box,'Операция орындалмады. Қайта көріңіз.','error')}finally{accountBusy=false;$('deleteAccountBtn').disabled=false;}
+});
+$('settingsHelp').addEventListener('click',()=>{aiPanel.classList.add('open');aiInput.focus()});
+
+// CyberSafe AI чаты
+const aiPanel=$('aiPanel'),aiMessages=$('aiMessages'),aiInput=$('aiInput');
+const aiGreeting=aiMessages.firstElementChild.textContent;
+let chatHistory=[],chatBusy=false,chatEpoch=0;
+const siteKnowledge=[{"k": ["құпиясөзді ауыстыр", "пароль помен", "сменить пароль", "изменить пароль", "change password", "reset password", "парольды ауыстыр", "пароль ауыстыр"], "a": "Баптаулар → Құпиясөзді ауыстыру бөлімін ашыңыз. Ағымдағы құпиясөзді және жаңа құпиясөзді екі рет енгізіңіз. Құпиясөзді чатқа жазбаңыз."}, {"k": ["ұмыт", "забыл", "забыла", "forgot", "forget", "восстановить пароль"], "a": "Құпиясөз ұмытылса, бұл жергілікті демода электрондық пошта арқылы қалпына келтіру жоқ. Егер басқа аккаунтыңыз болса, сонымен кіріңіз. Шифрланған файлдың құпиясөзі бөлек және оны қалпына келтіру мүмкін емес."}, {"k": ["аккаунтты жою", "аккаунт жою", "аккаунтты өшір", "удалить аккаунт", "удаление аккаунта", "delete account", "remove account"], "a": "Баптаулар → Аккаунтты жою бөлімінде ағымдағы құпиясөзді енгізіп, растау белгісін қойыңыз. Тек өз аккаунтыңыз және оның нәтижелері жойылады. Бұл әрекет қайтарылмайды."}, {"k": ["тіркел", "тиркел", "регистрац", "зарегистр", "register", "sign up", "сәйкес кел", "не совпад", "match"], "a": "Тіркелу үшін электрондық пошта мен кемінде 8 таңбалы демо құпиясөзді енгізіңіз. Құпиясөзді екінші жолда дәл қайталаңыз. Екі құпиясөз сәйкес келуі керек. Нақты құпиясөзіңізді пайдаланбаңыз."}, {"k": ["кіре алмай", "кірмей", "кіру", "логин", "не могу войти", "не входит", "sign in", "login", "log in", "cannot sign"], "a": "Электрондық пошта мен құпиясөздің дұрыс екенін тексеріңіз. Caps Lock өшірулі болсын. Аккаунт осы браузерде ғана сақталады: басқа браузерде қайта тіркелу қажет болуы мүмкін. Құпиясөзді маған жібермеңіз."}, {"k": ["тақырып", "тема", "theme", "dark mode", "light mode", "қара түс", "ақ түс", "цвет"], "a": "Жоғарғы мәзірден немесе Баптаулар бөлімінен ақ не қара тақырыпты таңдаңыз. Таңдау осы браузерде сақталады."}, {"k": ["тіл", "тыл", "язык", "language", "english", "русский"], "a": "Тіл тізімінен Қазақша, Русский немесе English таңдаңыз. Таңдау браузерде сақталады."}, {"k": ["файл ашыл", "файл ашу", "файлды аша алмай", "не открывается файл", "расшифров", "decrypt", "wrong password", "файл бүлін"], "a": "Файлдарды қорғау бөлімінде шифрланған .enc немесе .zip файлын таңдаңыз. Шифрлау кезінде пайдаланған құпиясөзді енгізіңіз. Қате шықса, файлдың толық екенін тексеріңіз. Аккаунт құпиясөзі файл құпиясөзін өзгертпейді."}, {"k": ["жүктелм", "скачив", "download", "сақталмай", "сохранить файл"], "a": "Файл жүктелмесе, сайтты Chrome немесе Edge сияқты заманауи браузерде ашып, жүктеуге рұқсат берілгенін тексеріңіз. Құрылғыдағы бос орынды тексеріңіз. Құпия деректермен сынамаңыз."}, {"k": ["тест", "нәтиже", "quiz", "result", "балл", "урок", "сабақ", "lesson"], "a": "Оқыту бөлімінде 5 сабақ бар. Тестте әр дұрыс жауап 20 ұпай береді. Нәтижелер өз аккаунтыңызда осы браузерде сақталады."}, {"k": ["сайт", "site", "website", "қате", "ошибка", "error", "проблем", "көмек", "помощ", "help", "не работает"], "a": "Қай бөлімде қиындық туындады: тіркелу, кіру, құпиясөзді ауыстыру, аккаунтты жою, файлды шифрлау, тест немесе тақырып? Қате хабарламасын құпия деректерсіз сипаттаңыз. Бетті жаңартып немесе заманауи браузерде ашып көріңіз."}];
+const knowledge=[
+ {k:['ddos'],a:'DDoS — серверге өте көп сұраныс жіберіп, қызметті қолжетімсіз ету шабуылы. Қорғаныс: трафикті сүзу, сұраныс жиілігін шектеу (rate limiting), CDN және DDoS қорғау қызметтері.'},
+ {k:['2fa','екі фактор','аутентификац','authenticator'],a:'Екі факторлы аутентификация (2FA) құпиясөзден бөлек екінші растауды талап етеді. SMS-ке қарағанда authenticator қолданбасы қауіпсізірек. Телефонды ауыстырмас бұрын 2FA-ны жаңа құрылғыға көшіріңіз.'},
+ {k:['бұзылды','бұзып','ұрланды','взлом','hack'],a:'Аккаунт бұзылса: 1) сенімді құрылғыдан құпиясөзді ауыстырыңыз; 2) барлық құрылғыдан шығыңыз; 3) 2FA қосыңыз; 4) қалпына келтіру поштасы мен телефонды тексеріңіз; 5) достарыңызға ескертіңіз. Ақша кетсе, дереу банкке және полицияға хабарласыңыз.'},
+ {k:['вирус','malware','зиянды','троян','ransomware'],a:'Зиянды бағдарламадан қорғану: белгісіз тіркемелерді ашпаңыз, бағдарламаны тек ресми көзден жүктеңіз, жүйені жаңартыңыз, антивирусты қосулы ұстаңыз және файлдардың резервтік көшірмесін бөлек сақтаңыз.'},
+ {k:['фишинг','phishing','scam','хат','сілтеме','алаяқ','қоңырау','sms'],a:'Фишинг пен алаяқтықтан қорғану: жіберушіні және доменді тексеріңіз, асықтыру мен қорқытуға берілмеңіз, SMS кодын, құпиясөзді және карта деректерін ешкімге айтпаңыз. Күмән болса, ұйымға ресми нөмірі арқылы өзіңіз хабарласыңыз.'},
+ {k:['wi-fi','wifi','вай','vpn','роутер'],a:'Ашық Wi-Fi желісінде банк операцияларын жасамаңыз немесе мобильді интернетті қолданыңыз. Үй роутерінде стандартты құпиясөзді ауыстырып, WPA2/WPA3 қосыңыз және құрылғы бағдарламасын жаңартыңыз. VPN трафикті шифрлайды, бірақ фишингтен қорғамайды.'},
+ {k:['резерв','backup','көшірме'],a:'3-2-1 ережесі: маңызды деректің 3 көшірмесі болсын, олар 2 түрлі тасымалдағышта сақталсын, 1 көшірмесі бөлек жерде тұрсын. Көшірмеден қалпына келтіруді анда-санда тексеріңіз.'},
+ {k:['aes','шифр','encrypt','файл','enc'],a:'AES — симметриялық шифрлау алгоритмі. CyberSafe файлды AES-256-GCM режимімен браузерде шифрлайды. «Файлдарды қорғау» бөлімінде файл мен құпиясөзді таңдаңыз. Ашу үшін дәл сол құпиясөз қажет.'},
+ {k:['құпиясөз','пароль','password','парол'],a:'Кемінде 12 таңбадан тұратын ұзын әрі бірегей құпиясөз қолданыңыз. Әр сайтқа бөлек құпиясөз қойып, құпиясөз менеджерін және 2FA пайдаланыңыз.'},
+ {k:['жаңарту','обновл','update'],a:'Жаңартулар белгілі осалдықтарды жабады. Операциялық жүйе мен қолданбаларда автоматты жаңартуды қосыңыз.'},
+ {k:['сәлем','салем','hello','привет'],a:'Сәлем! Киберқауіпсіздік бойынша қандай сұрағыңыз бар?'}
+];
+const extraKnowledge=[{"k": ["html", "веб страница", "web page"], "a": "HTML веб-беттің құрылымын анықтайды, CSS көрінісін безендіреді, JavaScript әрекеттерді басқарады."}, {"k": ["python", "питон", "пайтон"], "a": "Python — оқуға жеңіл бағдарламалау тілі. Айнымалы мәнді сақтайды, функция қайталанатын әрекетті орындайды. Мысалы: print(2 + 3) нәтижесі 5."}, {"k": ["javascript", "джаваскрипт"], "a": "JavaScript веб-бетке интерактивтілік береді. Батырма басылғанда оқиға өңдеушісі іске қосылады."}, {"k": ["алгоритм", "algorithm"], "a": "Алгоритм — мәселені шешуге арналған реттелген қадамдар тізбегі. Мысалы, екі санды қосу: сандарды алу, қосу, нәтижені шығару."}, {"k": ["искусственный интеллект", "нейросет", "artificial intelligence", "neural network", "жасанды интеллект"], "a": "Жасанды интеллект деректердегі заңдылықтарды үйреніп, мәтін, сурет немесе болжам жасай алады. Жауаптары қате болуы мүмкін, сондықтан маңызды ақпаратты тексеріңіз."}, {"k": ["процент", "percent", "пайыз"], "a": "Пайыз — санның жүзден бір бөлігі. Санның p пайызын табу үшін оны p/100-ге көбейтіңіз. Мысалы, 200-дің 15%-ы 30."}, {"k": ["фотосинтез", "photosynthesis"], "a": "Фотосинтез кезінде өсімдік жарық энергиясын пайдаланып, су мен көмірқышқыл газынан органикалық заттар түзеді және оттек бөледі."}, {"k": ["гравитац", "gravity", "тартылыс"], "a": "Гравитация — массасы бар денелердің өзара тартылуы. Жердің тартылысы заттарды жерге бағыттайды және Айдың орбитасына әсер етеді."}, {"k": ["https", "http", "сертификат", "certificate"], "a": "HTTPS браузер мен сервер арасындағы байланысты шифрлайды. Бірақ HTTPS сайттың адал екенін дәлелдемейді: доменді де тексеріңіз."}, {"k": ["cookie", "куки"], "a": "Cookie — браузерде сақталатын шағын дерек. Ол сессия мен баптауларды есте сақтауы мүмкін. Қажетсіз бақылау cookie-файлдарын браузер баптауларында шектеуге болады."}, {"k": ["антивирус", "antivirus"], "a": "Антивирус зиянды бағдарламаларды анықтауға көмектеседі. Оны жаңартып, күмәнді файлдарды ашпаңыз және резервтік көшірме жасаңыз."}, {"k": ["цифровой след", "digital footprint", "цифрлық із"], "a": "Цифрлық із — интернеттегі әрекеттеріңізден қалатын деректер. Жариялау алдында жеке ақпаратты тексеріп, құпиялылық баптауларын қолданыңыз."}, {"k": ["кибербуллинг", "cyberbullying", "буллинг"], "a": "Қорлайтын хабарламаларға жауап бермей, оларды сақтап, бұғаттап, шағымдануға болады. Сенімді ересек адамға айтыңыз."}, {"k": ["голос", "озвуч", "слеп", "voice", "screen reader", "дауыст"], "a": "Дауыстық режимді қосып, Бетті оқу батырмасын басыңыз. Қолжетімді дауыс құрылғының тіл баптауларына байланысты."}, {"k": ["спасибо", "thanks", "рахмет", "рақмет"], "a": "Оқуыңызға сәттілік! Тағы сұрақ болса, жазыңыз."}];
+function localAnswer(q){
+ const s=q.toLowerCase();let best=null,top=0;
+ [...siteKnowledge,...extraKnowledge,...knowledge].forEach(item=>{const n=item.k.reduce((t,k)=>t+(s.includes(k)?k.length:0),0);if(n>top){top=n;best=item;}});
+ return best?best.a:"Бұл сұрақ бойынша жергілікті көмекшінің ақпараты шектеулі. Сұрағыңызды нақтылап көріңіз немесе толық жауап алу үшін онлайн ИИ режимін қосыңыз.";
+}
+function addAiMessage(text,who){const div=document.createElement('div');div.className='ai-msg '+who;div.textContent=text;aiMessages.appendChild(div);aiMessages.scrollTop=aiMessages.scrollHeight;return div;}
+function setAiStatus(text){$('aiStatus').textContent=text;}
+function resetChat(){chatEpoch++;chatHistory=[];chatBusy=false;$('aiSend').disabled=false;aiInput.value='';aiMessages.textContent='';addAiMessage(aiGreeting,'bot');$('aiChips').classList.remove('hidden');setAiStatus('Киберқауіпсіздік көмекшісі');}
+async function sendAi(text){
+ const q=(typeof text==='string'?text:aiInput.value).trim();
+ if(!q||chatBusy)return;
+ const epoch=chatEpoch;chatBusy=true;$('aiSend').disabled=true;aiInput.value='';$('aiChips').classList.add('hidden');
+ addAiMessage(q,'user');
+ const bubble=addAiMessage('Жауап жазылып жатыр…','bot pending');
+ const turns=[...chatHistory.slice(-20),{role:'user',content:q}];
+ let answer;
+ try{
+  answer=await askAi(turns,partial=>{if(epoch===chatEpoch){bubble.textContent=partial;aiMessages.scrollTop=aiMessages.scrollHeight;}});
+  if(epoch!==chatEpoch)return;
+  if(typeof answer!=='string'||!answer.trim())throw new Error('empty response');
+  bubble.classList.add("ai-generated");
+  setAiStatus('ИИ қосулы • қате болуы мүмкін');
+ }catch(e){
+  if(epoch!==chatEpoch)return;
+  answer=localAnswer(q);
+  setAiStatus('Дайын жауаптар режимі');
+ }
+ chatHistory.push({role:'user',content:q},{role:'assistant',content:answer});chatHistory=chatHistory.slice(-20);
+ bubble.classList.remove('pending');bubble.textContent=answer;aiMessages.scrollTop=aiMessages.scrollHeight;
+ chatBusy=false;$('aiSend').disabled=false;
+}
+$('aiToggle').addEventListener('click',()=>{if(aiPanel.classList.toggle('open'))aiInput.focus();});
+$('aiClose').addEventListener('click',()=>aiPanel.classList.remove('open'));
+$('aiClear').addEventListener('click',resetChat);
+$('aiSend').addEventListener('click',()=>sendAi());
+aiInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)sendAi()});
+[...$('aiChips').children].forEach(b=>b.addEventListener('click',()=>sendAi(b.textContent)));
+// Онлайн демо: жауапты қараушының өз Claude аккаунты арқылы алады
+const sampler=window.claude&&window.claude.use?window.claude.use('sample'):null;
+const aiRules="You are CyberSafe, a general educational assistant for teenagers. Answer in the language of the latest user message (Kazakh, Russian or English), using the interface language if unclear. Help with school subjects, technology, programming, languages, general knowledge and safe cybersecurity defense. Explain clearly with examples when useful, remember context, ask clarifying questions when needed, and admit uncertainty. Do not provide harmful instructions, explicit sexual content, self-harm details, weapons, drugs, gambling, illegal activity, unsafe challenges, or cyberattack instructions; redirect to safe alternatives. Never request passwords, codes, API keys, personal data or files. Do not claim to access user accounts, browse the web, or perform actions. CyberSafe has AES-256-GCM file encryption and decryption, five lessons, quiz, results, local demo accounts, password confirmation, settings for password change/deletion, three languages, dark/light themes and accessibility voice reading. Password recovery by email is not supported. Account passwords and encrypted file passwords are separate. Use plain text, no Markdown tables.";
+async function askAi(messages,onPartial){
+ if(location.protocol==='http:'||location.protocol==='https:'){
+  try{
+   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,language}),signal:AbortSignal.timeout(45000)});
+   if(r.ok){const d=await r.json();if(typeof d.answer==='string'&&d.answer.trim())return d.answer;}
+  }catch(e){}
+ }
+ const sample=await sampler;
+ if(!sample)throw new Error('offline');
+ const {text}=await sample([{role:'user',content:aiRules+' Interface language: '+language},...messages],{cache:false,modelTier:'quick',onText:({text})=>onPartial(text)});
+ return text;
+}
+</script>
+
+<style>.language-select{background:#203653;color:#edf4ff;border:1px solid #315274;border-radius:10px;padding:9px;font:inherit;max-width:100%}.modal>.language-select{margin-bottom:14px}</style><script>
+const translations={"Басты бет": ["Главная", "Home"], "Файлдарды қорғау": ["Защита файлов", "File protection"], "Оқыту": ["Обучение", "Learning"], "Тест": ["Тест", "Quiz"], "Нәтижелер": ["Результаты", "Results"], "Кіру": ["Войти", "Sign in"], "Тіркелу": ["Регистрация", "Register"], "Шығу": ["Выйти", "Sign out"], "Қауіпсіздік • Білім • Қорғаныс": ["Безопасность • Знания • Защита", "Security • Knowledge • Protection"], "Цифрлық әлемде": ["В цифровом мире", "In the digital world,"], "өзіңді қорға.": ["защити себя.", "protect yourself."], "CyberSafe — файлдарды AES-256-GCM алгоритмімен шифрлауға және киберқауіптерді тануды үйренуге арналған оқу платформасы.": ["CyberSafe — учебная платформа для шифрования файлов AES-256-GCM и изучения киберугроз.", "CyberSafe is an educational platform for AES-256-GCM file encryption and learning to recognize cyber threats."], "Файлды шифрлау": ["Зашифровать файл", "Encrypt file"], "Үйренуді бастау": ["Начать обучение", "Start learning"], "Файлдарды шифрлау": ["Шифрование файлов", "File encryption"], "Киберқауіпсіздік тақырыбы": ["Темы кибербезопасности", "Cybersecurity topics"], "Жиналған ұпай": ["Набранные баллы", "Points earned"], "Файлды құпиясөз арқылы шифрлап, .enc форматында сақтаңыз. Кейін дұрыс құпиясөзбен қайта ашыңыз.": ["Зашифруйте файл паролем и сохраните в формате .enc. Затем откройте его с правильным паролем.", "Encrypt a file with a password and save it as .enc. Open it later with the correct password."], "Ашу →": ["Открыть →", "Open →"], "Киберқауіпсіздікті үйрену": ["Изучение кибербезопасности", "Learn cybersecurity"], "Фишинг, күшті құпиясөз және қауіпсіз интернет туралы қысқа сабақтарды оқыңыз.": ["Читайте короткие уроки о фишинге, надежных паролях и безопасном интернете.", "Read short lessons on phishing, strong passwords and internet safety."], "Файлды таңдаңыз, құпиясөз енгізіңіз және шифрлаңыз немесе қайта ашыңыз.": ["Выберите файл, введите пароль и зашифруйте или расшифруйте его.", "Select a file, enter a password and encrypt or decrypt it."], "Файл браузер ішінде өңделеді. Серверге жіберілмейді.": ["Файл обрабатывается в браузере и не отправляется на сервер.", "The file is processed in your browser and is not sent to a server."], "Шифрланатын файлды таңдаңыз": ["Выберите файл для шифрования", "Select a file to encrypt"], "Құпиясөз (кемінде 8 таңба)": ["Пароль (минимум 8 символов)", "Password (at least 8 characters)"], "🔒 Шифрлау және жүктеу": ["🔒 Зашифровать и скачать", "🔒 Encrypt and download"], "Файлды қайта ашу": ["Расшифровать файл", "Decrypt file"], "CyberSafe арқылы жасалған .enc файлын таңдаңыз.": ["Выберите файл .enc, созданный в CyberSafe.", "Select an .enc file created with CyberSafe."], "Шифрланған файлды таңдаңыз": ["Выберите зашифрованный файл", "Select an encrypted file"], "Шифрлау кезінде қолданылған құпиясөз": ["Пароль, использованный при шифровании", "Password used for encryption"], "🔓 Файлды ашу және жүктеу": ["🔓 Расшифровать и скачать", "🔓 Decrypt and download"], "Маңызды: құпиясөзді ұмытпаңыз. Ол жоғалса, шифрланған файлды қалпына келтіру мүмкін емес. Бұл оқу прототипі; аса құпия деректерді қорғау үшін ұйымның тексерілген шешімдерін пайдаланыңыз.": ["Важно: не забывайте пароль. Без него восстановить файл невозможно. Это учебный прототип; для особо конфиденциальных данных используйте проверенные решения организации.", "Important: do not forget your password. Without it, the encrypted file cannot be recovered. This is an educational prototype; use approved organizational solutions for highly confidential data."], "Киберқауіпсіздік сабақтары": ["Уроки кибербезопасности", "Cybersecurity lessons"], "Негізгі қауіптерді танып, интернетте қауіпсіз әрекет етуді үйреніңіз.": ["Научитесь распознавать основные угрозы и безопасно пользоваться интернетом.", "Learn to recognize common threats and stay safe online."], "Фишинг дегеніміз не?": ["Что такое фишинг?", "What is phishing?"], "Фишинг — жалған хат, хабарлама немесе сайт арқылы логин, құпиясөз және банк деректерін алдап алу әрекеті. Жіберушінің мекенжайын, сілтемені және хабарламадағы асықтыру белгілерін тексеріңіз.": ["Фишинг — обман с помощью поддельных писем, сообщений или сайтов для получения логинов, паролей и банковских данных. Проверяйте адрес отправителя, ссылки и признаки давления.", "Phishing uses fake emails, messages or websites to trick people into revealing logins, passwords and banking details. Check the sender, links and signs of urgency."], "Күшті құпиясөз": ["Надежный пароль", "Strong password"], "Әр сервиске бөлек, ұзын әрі бірегей құпиясөз қолданыңыз. Құпиясөз менеджерін пайдаланып, мүмкін болса көп факторлы аутентификацияны қосыңыз.": ["Используйте длинный уникальный пароль для каждого сервиса, менеджер паролей и многофакторную аутентификацию, если возможно.", "Use a long, unique password for each service, a password manager and multifactor authentication where possible."], "Қауіпсіз сілтемелер": ["Безопасные ссылки", "Safe links"], "Күмәнді қысқа сілтемелерге өтпеңіз. Домен атауын мұқият тексеріңіз. HTTPS болуы сайттың міндетті түрде сенімді екенін білдірмейді.": ["Не переходите по подозрительным коротким ссылкам. Проверяйте домен. HTTPS не гарантирует надежность сайта.", "Avoid suspicious shortened links. Check the domain carefully. HTTPS does not guarantee a trustworthy site."], "Белгісіз жіберушіден келген тіркемелерді ашпаңыз. Бағдарламаларды ресми көздерден жүктеңіз және маңызды файлдардың резервтік көшірмесін жасаңыз.": ["Не открывайте вложения от неизвестных отправителей. Скачивайте программы из официальных источников и создавайте резервные копии важных файлов.", "Do not open attachments from unknown senders. Download software from official sources and back up important files."], "Құрылғыны жаңарту": ["Обновление устройства", "Device updates"], "Операциялық жүйе мен қолданбаларды уақытында жаңартыңыз. Жаңартулар белгілі осалдықтарды түзетуі мүмкін.": ["Своевременно обновляйте систему и приложения. Обновления могут устранять известные уязвимости.", "Update your operating system and apps promptly. Updates can fix known vulnerabilities."], "Фишингті анықтау мысалы": ["Пример выявления фишинга", "Phishing detection example"], "«Сіздің университет аккаунтыңыз 10 минуттан кейін жабылады! Қазір мына сілтемеге кіріп, құпиясөзіңізді растаңыз» деген хат келді.": ["Пришло письмо: «Ваш университетский аккаунт закроется через 10 минут! Перейдите по ссылке и подтвердите пароль».", "You receive an email: “Your university account will close in 10 minutes! Follow this link and confirm your password.”"], "Қауіпті белгілер:": ["Признаки опасности:", "Warning signs:"], "асықтыру, қорқыту, құпиясөз сұрау және белгісіз сілтеме.": ["спешка, угрозы, запрос пароля и неизвестная ссылка.", "urgency, threats, a password request and an unknown link."], "Біліміңізді тексеру →": ["Проверить знания →", "Test your knowledge →"], "Киберқауіпсіздік тесті": ["Тест по кибербезопасности", "Cybersecurity quiz"], "5 сұраққа жауап беріп, ұпай жинаңыз.": ["Ответьте на 5 вопросов и наберите баллы.", "Answer 5 questions and earn points."], "Келесі сұрақ →": ["Следующий вопрос →", "Next question →"], "Қайта бастау": ["Начать заново", "Restart"], "Тест аяқталды!": ["Тест завершен!", "Quiz completed!"], "Қайта тапсыру": ["Пройти снова", "Retake quiz"], "Осы браузерде сақталған тест нәтижелері.": ["Результаты тестов, сохраненные в этом браузере.", "Quiz results saved in this browser."], "Жалпы ұпай": ["Всего баллов", "Total points"], "Аяқталған тест": ["Пройденные тесты", "Completed quizzes"], "Соңғы нәтиже": ["Последний результат", "Latest result"], "Әзірге тест тапсырылған жоқ.": ["Тесты еще не пройдены.", "No quizzes completed yet."], "Нәтижелерді тазалау": ["Очистить результаты", "Clear results"], "Жүйеге кіру": ["Вход в систему", "Sign in"], "Аккаунтыңызға кіріңіз немесе жаңа аккаунт ашыңыз.": ["Войдите или создайте аккаунт.", "Sign in or create an account."], "Электрондық пошта": ["Электронная почта", "Email"], "Құпиясөз": ["Пароль", "Password"], "Демо-нұсқа: аккаунт осы браузерде сақталады, сондықтан нақты құпиясөзіңізді қолданбаңыз. Нақты жария сайт үшін серверлік авторизация қажет.": ["Демо: аккаунт хранится в браузере. Не используйте настоящий пароль. Для публичного сайта нужна серверная авторизация.", "Demo: your account is stored in this browser. Do not use your real password. A public site requires server-side authentication."], "Киберқауіпсіздік көмекшісі": ["Помощник по кибербезопасности", "Cybersecurity assistant"], "Тазалау": ["Очистить", "Clear"], "Сәлем! Мен CyberSafe көмекшісімін. Файлдарды шифрлау, AES, фишинг, құпиясөз және интернет қауіпсіздігі туралы сұраңыз.": ["Здравствуйте! Я помощник CyberSafe. Спрашивайте о шифровании, AES, фишинге, паролях и безопасности в интернете.", "Hello! I am the CyberSafe assistant. Ask about encryption, AES, phishing, passwords and internet safety."], "Фишингті қалай танимын?": ["Как распознать фишинг?", "How do I recognize phishing?"], "Күшті құпиясөз қандай?": ["Какой пароль надежный?", "What makes a strong password?"], "Аккаунтым бұзылды": ["Мой аккаунт взломан", "My account was hacked"], "Жіберу": ["Отправить", "Send"], "© 2026 CyberSafe • Оқу мақсатындағы киберқауіпсіздік платформасы": ["© 2026 CyberSafe • Учебная платформа кибербезопасности", "© 2026 CyberSafe • Educational cybersecurity platform"], "Күшті құпиясөз енгізіңіз": ["Введите надежный пароль", "Enter a strong password"], "Құпиясөзді енгізіңіз": ["Введите пароль", "Enter password"], "Кемінде 8 таңба": ["Минимум 8 символов", "At least 8 characters"], "Сұрағыңызды жазыңыз...": ["Введите вопрос...", "Enter your question..."], "Аккаунтыңызға кіріңіз.": ["Войдите в аккаунт.", "Sign in to your account."], "Жаңа аккаунт жасаңыз.": ["Создайте аккаунт.", "Create an account."], "Дұрыс электрондық пошта енгізіңіз.": ["Введите корректный email.", "Enter a valid email."], "Құпиясөз кемінде 8 таңба болуы керек.": ["Пароль должен содержать минимум 8 символов.", "Password must contain at least 8 characters."], "Бұл пошта тіркелген. Жүйеге кіріңіз.": ["Этот email уже зарегистрирован. Войдите.", "This email is registered. Sign in."], "Пошта немесе құпиясөз қате.": ["Неверный email или пароль.", "Incorrect email or password."], "Бұл браузерде кіру орындалмады. Сайтты HTTPS арқылы немесе жаңа браузерден ашыңыз.": ["Не удалось войти. Откройте сайт через HTTPS или в новом браузере.", "Sign-in failed. Open the site over HTTPS or in a modern browser."], "Алдымен файл таңдаңыз.": ["Сначала выберите файл.", "Select a file first."], "Құпиясөз кемінде 8 таңбадан тұруы керек.": ["Пароль должен содержать минимум 8 символов.", "Password must contain at least 8 characters."], "Шифрланып жатыр...": ["Шифрование...", "Encrypting..."], "Ашылып жатыр...": ["Расшифровка...", "Decrypting..."], "Алдымен .enc файлын таңдаңыз.": ["Сначала выберите файл .enc.", "Select an .enc file first."], "Құпиясөзді енгізіңіз.": ["Введите пароль.", "Enter your password."], "Сәтті шифрланды! Жүктелген файл: ": ["Успешно зашифровано! Файл: ", "Successfully encrypted! File: "], "Файл сәтті ашылды. Жүктелген файл: ": ["Файл расшифрован. Файл: ", "Successfully decrypted. File: "], "Файл ашылмады. Құпиясөз қате немесе файл бүлінген.": ["Не удалось открыть файл. Неверный пароль или файл поврежден.", "Could not decrypt. Incorrect password or corrupted file."], "Шифрлау қатесі: ": ["Ошибка шифрования: ", "Encryption error: "], "Нәтижені көру →": ["Посмотреть результат →", "View result →"], "Өшіру үшін қайта басыңыз": ["Нажмите снова для удаления", "Click again to clear"], " ұпай": [" баллов", " points"], " сұрақ": [" вопросов", " questions"], "Дұрыс! ": ["Верно! ", "Correct! "], "Қате жауап. ": ["Неверный ответ. ", "Incorrect. "], "Өте жақсы! Киберқауіпсіздік негіздерін жақсы меңгергенсіз.": ["Отлично! Вы освоили основы кибербезопасности.", "Excellent! You understand cybersecurity basics."], "Жақсы нәтиже! Сабақтарды қайталап, біліміңізді бекітіңіз.": ["Хороший результат! Повторите уроки.", "Good result! Review the lessons."], "Сабақтарды оқып, тестті қайта тапсырып көріңіз.": ["Изучите уроки и повторите тест.", "Read the lessons and try again."], "Компьютерді тазалау": ["Очистка компьютера", "Cleaning a computer"], "Жалған хабарламамен жеке деректерді алдау арқылы алу": ["Получение личных данных обманом через поддельные сообщения", "Tricking people into revealing personal data through fake messages"], "Файлдарды архивтеу": ["Архивирование файлов", "Archiving files"], "Интернет жылдамдығын арттыру": ["Увеличение скорости интернета", "Increasing internet speed"], "Фишинг — қолданушыны алдап, құпия ақпаратты алуға бағытталған шабуыл.": ["Фишинг — атака для получения конфиденциальной информации обманом.", "Phishing is an attack that tricks users into revealing confidential information."], "Күшті құпиясөзге қайсысы жақсы мысал?": ["Какой пример надежного пароля лучше?", "Which is the best example of a strong password?"], "Әр сервиске бөлек ұзын әрі бірегей құпиясөз": ["Длинный уникальный пароль для каждого сервиса", "A long unique password for each service"], "Туған күн": ["Дата рождения", "Date of birth"], "Ұзын, бірегей құпиясөзді әр сервиске бөлек қолданған дұрыс.": ["Используйте длинный уникальный пароль для каждого сервиса.", "Use a long unique password for each service."], "Күмәнді хаттағы сілтемені көрсеңіз не істейсіз?": ["Что делать со ссылкой в подозрительном письме?", "What should you do with a link in a suspicious email?"], "Бірден басамын": ["Сразу нажму", "Click immediately"], "Достарыма жіберемін": ["Отправлю друзьям", "Send to friends"], "Жіберушіні және доменді тексеріп, күмән болса ашпаймын": ["Проверю отправителя и домен, при сомнении не открою", "Check the sender and domain; avoid opening if suspicious"], "Құпиясөзімді енгіземін": ["Введу пароль", "Enter my password"], "Сілтемені ашпай тұрып жіберуші мен доменді тексеріңіз.": ["Проверьте отправителя и домен перед открытием ссылки.", "Check the sender and domain before opening the link."], "AES алгоритмі не үшін қолданылады?": ["Для чего используется AES?", "What is AES used for?"], "Экран жарықтығын арттыру": ["Увеличение яркости экрана", "Increasing screen brightness"], "Интернетке қосылу": ["Подключение к интернету", "Connecting to the internet"], "Вирус жасау": ["Создание вируса", "Creating a virus"], "AES — симметриялық шифрлау стандарты.": ["AES — стандарт симметричного шифрования.", "AES is a symmetric encryption standard."], "Екі факторлы аутентификацияның мақсаты қандай?": ["Какова цель двухфакторной аутентификации?", "What is the purpose of two-factor authentication?"], "Компьютерді жылдамдату": ["Ускорение компьютера", "Speeding up a computer"], "Қосымша растау арқылы аккаунтты қорғау": ["Защита аккаунта дополнительной проверкой", "Protecting an account with additional verification"], "Файл көлемін азайту": ["Уменьшение размера файла", "Reducing file size"], "Жарнама көрсету": ["Показ рекламы", "Displaying ads"], "2FA құпиясөзден бөлек екінші растау факторын талап етеді.": ["2FA требует второй фактор подтверждения помимо пароля.", "2FA requires a second verification factor in addition to a password."], "Жауап жазылып жатыр…": ["Подготовка ответа…", "Preparing an answer…"], "ИИ қазір қолжетімсіз.": ["ИИ сейчас недоступен.", "AI is currently unavailable."], "Дайын жауап: ": ["Готовый ответ: ", "Prepared answer: "], "Дайын жауаптар режимі": ["Режим готовых ответов", "Prepared answers mode"], "ИИ қосулы • қате болуы мүмкін": ["ИИ включен • возможны ошибки", "AI online • may make mistakes"], "ИИ көмекшіні ашу": ["Открыть ИИ-помощника", "Open AI assistant"], "Жабу": ["Закрыть", "Close"], "1-САБАҚ": ["УРОК 1", "LESSON 1"], "2-САБАҚ": ["УРОК 2", "LESSON 2"], "3-САБАҚ": ["УРОК 3", "LESSON 3"], "4-САБАҚ": ["УРОК 4", "LESSON 4"], "5-САБАҚ": ["УРОК 5", "LESSON 5"], "⚙ Баптаулар": ["⚙ Настройки", "⚙ Settings"], "БАПТАУЛАР": ["НАСТРОЙКИ", "SETTINGS"], "Аккаунт баптаулары": ["Настройки аккаунта", "Account settings"], "Аккаунтыңыз бен сайт көрінісін басқарыңыз.": ["Управляйте аккаунтом и оформлением сайта.", "Manage your account and site appearance."], "Сыртқы көрініс": ["Внешний вид", "Appearance"], "Тақырып пен тілді таңдаңыз.": ["Выберите тему и язык.", "Choose your theme and language."], "Тақырып": ["Тема", "Theme"], "🌙 Қара тақырып": ["🌙 Темная тема", "🌙 Dark theme"], "☀ Ақ тақырып": ["☀ Светлая тема", "☀ Light theme"], "Құпиясөзді ауыстыру": ["Изменить пароль", "Change password"], "Жаңа құпиясөз орнату үшін ағымдағы құпиясөзді енгізіңіз.": ["Введите текущий пароль, чтобы установить новый.", "Enter your current password to set a new one."], "Ағымдағы құпиясөз": ["Текущий пароль", "Current password"], "Жаңа құпиясөз": ["Новый пароль", "New password"], "Жаңа құпиясөзді қайталаңыз": ["Повторите новый пароль", "Repeat new password"], "Құпиясөзді сақтау": ["Сохранить пароль", "Save password"], "Аккаунтты жою": ["Удалить аккаунт", "Delete account"], "Аккаунт пен оған тиесілі тест нәтижелері осы браузерден біржола жойылады. Жүктеп алған файлдарыңыз жойылмайды.": ["Аккаунт и его результаты будут удалены из этого браузера навсегда. Скачанные файлы сохранятся.", "Your account and its quiz results will be permanently removed from this browser. Downloaded files will remain."], "Аккаунтымды жоюды растаймын.": ["Подтверждаю удаление аккаунта.", "I confirm deletion of my account."], "Аккаунтты біржола жою": ["Удалить аккаунт навсегда", "Permanently delete account"], "Көмек керек пе?": ["Нужна помощь?", "Need help?"], "CyberSafe көмекшісі сайтты пайдалану және қателерді шешу бойынша кеңес береді.": ["Помощник CyberSafe подскажет, как пользоваться сайтом и решать проблемы.", "The CyberSafe assistant can help you use the site and troubleshoot issues."], "🤖 Көмекшіні ашу": ["🤖 Открыть помощника", "🤖 Open assistant"], "Құпиясөзді қайталаңыз": ["Повторите пароль", "Repeat password"], "Құпиясөзді қайта енгізіңіз": ["Введите пароль еще раз", "Enter password again"], "Құпиясөздер сәйкес келмейді.": ["Пароли не совпадают.", "Passwords do not match."], "Жаңа құпиясөз бұрынғысынан өзгеше болуы керек.": ["Новый пароль должен отличаться от старого.", "New password must differ from the current one."], "Ағымдағы құпиясөз қате.": ["Неверный текущий пароль.", "Current password is incorrect."], "Құпиясөз сәтті ауыстырылды.": ["Пароль успешно изменен.", "Password changed successfully."], "Операция орындалмады. Қайта көріңіз.": ["Операция не выполнена. Попробуйте снова.", "Operation failed. Try again."], "Аккаунт жойылды.": ["Аккаунт удален.", "Account deleted."], "Сайтта қате шықты": ["На сайте возникла ошибка", "Something went wrong on the site"], "Сәлем! Мен CyberSafe көмекшісімін. Сайтқа кіру, тіркелу, баптаулар, файлдарды қорғау немесе киберқауіпсіздік туралы сұраңыз. Құпиясөзді чатқа жазбаңыз.": ["Здравствуйте! Я помощник CyberSafe. Спросите о входе, регистрации, настройках, защите файлов или кибербезопасности. Не пишите пароль в чат.", "Hello! I am the CyberSafe assistant. Ask about login, registration, settings, file protection or cybersecurity. Never type your password in chat."], "Бұл сұраққа дайын жауап жоқ. Фишинг, құпиясөз, 2FA, Wi-Fi, вирус, резервтік көшірме, шифрлау немесе бұзылған аккаунт туралы сұраңыз.": ["Готового ответа нет. Спросите о сайте, фишинге, паролях, 2FA, Wi-Fi, вирусах, резервных копиях, шифровании или взломе аккаунта.", "No prepared answer is available. Ask about the site, phishing, passwords, 2FA, Wi-Fi, malware, backups, encryption or account compromise."], "Сұрақ тым жиі. Сәл күтіңіз.": ["Слишком много запросов. Подождите немного.", "Too many requests. Wait a moment."], "ИИ-ге рұқсат берілмеді.": ["Нет разрешения на ИИ.", "AI permission was not granted."], "Сақтау тоқтатылды. Қайта басып көріңіз.": ["Сохранение отменено. Попробуйте снова.", "Saving canceled. Try again."], "Сәл күтіп, қайта басып көріңіз.": ["Подождите немного и попробуйте снова.", "Wait a moment and try again."], "Бұл жерде файлды сақтау мүмкін болмады. Сайтты компьютердегі браузерден ашыңыз.": ["Не удалось сохранить файл. Откройте сайт в браузере компьютера.", "Unable to save the file here. Open the site in a desktop browser."], "Файл атауы тым ұзын.": ["Слишком длинное имя файла.", "File name is too long."], "DDoS — серверге өте көп сұраныс жіберіп, қызметті қолжетімсіз ету шабуылы. Қорғаныс: трафикті сүзу, сұраныс жиілігін шектеу (rate limiting), CDN және DDoS қорғау қызметтері.": ["DDoS — атака, перегружающая сервер запросами. Защита: фильтрация трафика, ограничение частоты запросов, CDN и сервисы защиты от DDoS.", "DDoS overloads a server with requests. Defenses include traffic filtering, rate limiting, CDNs and DDoS protection services."], "Екі факторлы аутентификация (2FA) құпиясөзден бөлек екінші растауды талап етеді. SMS-ке қарағанда authenticator қолданбасы қауіпсізірек. Телефонды ауыстырмас бұрын 2FA-ны жаңа құрылғыға көшіріңіз.": ["Двухфакторная аутентификация требует второго подтверждения помимо пароля. Приложение-аутентификатор безопаснее SMS. Перед сменой телефона перенесите 2FA.", "Two-factor authentication requires a second verification step beyond a password. Authenticator apps are generally safer than SMS. Transfer 2FA before changing phones."], "Аккаунт бұзылса: 1) сенімді құрылғыдан құпиясөзді ауыстырыңыз; 2) барлық құрылғыдан шығыңыз; 3) 2FA қосыңыз; 4) қалпына келтіру поштасы мен телефонды тексеріңіз; 5) достарыңызға ескертіңіз. Ақша кетсе, дереу банкке және полицияға хабарласыңыз.": ["При взломе аккаунта смените пароль с надежного устройства, завершите все сеансы, включите 2FA, проверьте резервную почту и телефон, предупредите друзей. При краже денег обратитесь в банк и полицию.", "If your account is compromised, change the password from a trusted device, sign out all sessions, enable 2FA, check recovery email and phone, and warn friends. If money was stolen, contact your bank and police."], "Зиянды бағдарламадан қорғану: белгісіз тіркемелерді ашпаңыз, бағдарламаны тек ресми көзден жүктеңіз, жүйені жаңартыңыз, антивирусты қосулы ұстаңыз және файлдардың резервтік көшірмесін бөлек сақтаңыз.": ["Не открывайте неизвестные вложения, скачивайте программы из официальных источников, обновляйте систему, используйте антивирус и храните резервные копии отдельно.", "Avoid unknown attachments, download software from official sources, update your system, keep antivirus enabled and store backups separately."], "Фишинг пен алаяқтықтан қорғану: жіберушіні және доменді тексеріңіз, асықтыру мен қорқытуға берілмеңіз, SMS кодын, құпиясөзді және карта деректерін ешкімге айтпаңыз. Күмән болса, ұйымға ресми нөмірі арқылы өзіңіз хабарласыңыз.": ["Проверяйте отправителя и домен, не поддавайтесь давлению, не сообщайте SMS-коды, пароли и данные карт. При сомнениях свяжитесь с организацией по официальному номеру.", "Check the sender and domain, resist urgency and threats, and never share SMS codes, passwords or card details. If unsure, contact the organization via its official number."], "Ашық Wi-Fi желісінде банк операцияларын жасамаңыз немесе мобильді интернетті қолданыңыз. Үй роутерінде стандартты құпиясөзді ауыстырып, WPA2/WPA3 қосыңыз және құрылғы бағдарламасын жаңартыңыз. VPN трафикті шифрлайды, бірақ фишингтен қорғамайды.": ["Не проводите банковские операции в открытом Wi-Fi или используйте мобильный интернет. Смените стандартный пароль роутера, включите WPA2/WPA3 и обновите прошивку. VPN не защищает от фишинга.", "Avoid banking on open Wi-Fi or use mobile data. Change your router's default password, enable WPA2/WPA3 and update its firmware. A VPN encrypts traffic but does not prevent phishing."], "3-2-1 ережесі: маңызды деректің 3 көшірмесі болсын, олар 2 түрлі тасымалдағышта сақталсын, 1 көшірмесі бөлек жерде тұрсын. Көшірмеден қалпына келтіруді анда-санда тексеріңіз.": ["Правило 3-2-1: три копии данных, два разных носителя, одна копия отдельно. Периодически проверяйте восстановление.", "The 3-2-1 rule: keep three copies of important data on two different types of media, with one copy off-site. Test recovery periodically."], "AES — симметриялық шифрлау алгоритмі. CyberSafe файлды AES-256-GCM режимімен браузерде шифрлайды. «Файлдарды қорғау» бөлімінде файл мен құпиясөзді таңдаңыз. Ашу үшін дәл сол құпиясөз қажет.": ["AES — алгоритм симметричного шифрования. CyberSafe шифрует файлы AES-256-GCM в браузере. Выберите файл и пароль в разделе Защита файлов. Для открытия нужен тот же пароль.", "AES is a symmetric encryption algorithm. CyberSafe encrypts files using AES-256-GCM in your browser. Select a file and password in File protection. The same password is required to decrypt it."], "Кемінде 12 таңбадан тұратын ұзын әрі бірегей құпиясөз қолданыңыз. Әр сайтқа бөлек құпиясөз қойып, құпиясөз менеджерін және 2FA пайдаланыңыз.": ["Используйте длинный уникальный пароль от 12 символов, отдельный для каждого сайта, менеджер паролей и 2FA.", "Use a long, unique password of at least 12 characters, a different password for each site, a password manager and 2FA."], "Жаңартулар белгілі осалдықтарды жабады. Операциялық жүйе мен қолданбаларда автоматты жаңартуды қосыңыз.": ["Обновления устраняют известные уязвимости. Включите автоматическое обновление системы и приложений.", "Updates fix known vulnerabilities. Enable automatic updates for your operating system and apps."], "Сәлем! Киберқауіпсіздік бойынша қандай сұрағыңыз бар?": ["Здравствуйте! Что вы хотите узнать о кибербезопасности?", "Hello! What would you like to know about cybersecurity?"], "Баптаулар → Құпиясөзді ауыстыру бөлімін ашыңыз. Ағымдағы құпиясөзді және жаңа құпиясөзді екі рет енгізіңіз. Құпиясөзді чатқа жазбаңыз.": ["Откройте Настройки → Изменить пароль. Введите текущий пароль и новый пароль дважды. Не пишите пароль в чат.", "Open Settings → Change password. Enter your current password and the new password twice. Never type your password in chat."], "Құпиясөз ұмытылса, бұл жергілікті демода электрондық пошта арқылы қалпына келтіру жоқ. Егер басқа аккаунтыңыз болса, сонымен кіріңіз. Шифрланған файлдың құпиясөзі бөлек және оны қалпына келтіру мүмкін емес.": ["В локальной демоверсии нет восстановления пароля по почте. Если есть другой аккаунт, войдите в него. Пароль зашифрованного файла отдельный и не восстанавливается.", "This local demo has no email password recovery. If you have another account, you can sign in with it. An encrypted file has a separate password that cannot be recovered."], "Баптаулар → Аккаунтты жою бөлімінде ағымдағы құпиясөзді енгізіп, растау белгісін қойыңыз. Тек өз аккаунтыңыз және оның нәтижелері жойылады. Бұл әрекет қайтарылмайды.": ["В Настройках → Удалить аккаунт введите текущий пароль и поставьте отметку подтверждения. Удалятся только ваш аккаунт и его результаты. Отмена невозможна.", "In Settings → Delete account, enter your current password and tick the confirmation box. Only your account and its results are deleted. This cannot be undone."], "Тіркелу үшін электрондық пошта мен кемінде 8 таңбалы демо құпиясөзді енгізіңіз. Құпиясөзді екінші жолда дәл қайталаңыз. Екі құпиясөз сәйкес келуі керек. Нақты құпиясөзіңізді пайдаланбаңыз.": ["Для регистрации введите email и демо-пароль длиной от 8 символов. Повторите его во втором поле. Пароли должны совпадать. Не используйте настоящий пароль.", "To register, enter an email and a demo password of at least 8 characters. Repeat it exactly in the second field. Passwords must match. Do not use your real password."], "Электрондық пошта мен құпиясөздің дұрыс екенін тексеріңіз. Caps Lock өшірулі болсын. Аккаунт осы браузерде ғана сақталады: басқа браузерде қайта тіркелу қажет болуы мүмкін. Құпиясөзді маған жібермеңіз.": ["Проверьте email и пароль, отключите Caps Lock. Аккаунт хранится только в этом браузере: в другом браузере может потребоваться регистрация. Не отправляйте мне пароль.", "Check your email and password, and turn off Caps Lock. Your account is stored in this browser only; another browser may require registration. Do not send me your password."], "Жоғарғы мәзірден немесе Баптаулар бөлімінен ақ не қара тақырыпты таңдаңыз. Таңдау осы браузерде сақталады.": ["Выберите светлую или темную тему в верхнем меню или Настройках. Выбор сохранится в браузере.", "Choose a light or dark theme in the top menu or Settings. Your choice is saved in this browser."], "Тіл тізімінен Қазақша, Русский немесе English таңдаңыз. Таңдау браузерде сақталады.": ["Выберите Қазақша, Русский или English в списке языков. Выбор сохранится в браузере.", "Choose Қазақша, Русский or English from the language menu. Your choice is saved in this browser."], "Файлдарды қорғау бөлімінде шифрланған .enc немесе .zip файлын таңдаңыз. Шифрлау кезінде пайдаланған құпиясөзді енгізіңіз. Қате шықса, файлдың толық екенін тексеріңіз. Аккаунт құпиясөзі файл құпиясөзін өзгертпейді.": ["В разделе Защита файлов выберите зашифрованный .enc или .zip и введите пароль шифрования. При ошибке проверьте целостность файла. Пароль аккаунта не изменяет пароль файла.", "In File protection, select the encrypted .enc or .zip file and enter its original encryption password. If it fails, check file integrity. Changing your account password does not change file passwords."], "Файл жүктелмесе, сайтты Chrome немесе Edge сияқты заманауи браузерде ашып, жүктеуге рұқсат берілгенін тексеріңіз. Құрылғыдағы бос орынды тексеріңіз. Құпия деректермен сынамаңыз.": ["Если файл не скачивается, откройте сайт в современном браузере, например Chrome или Edge, проверьте разрешение на загрузку и свободное место. Не тестируйте на конфиденциальных данных.", "If a file will not download, open the site in a modern browser such as Chrome or Edge, check download permissions and available space. Do not test with confidential data."], "Оқыту бөлімінде 5 сабақ бар. Тестте әр дұрыс жауап 20 ұпай береді. Нәтижелер өз аккаунтыңызда осы браузерде сақталады.": ["В разделе Обучение есть 5 уроков. Каждый правильный ответ дает 20 баллов. Результаты сохраняются в вашем аккаунте в этом браузере.", "Learning contains 5 lessons. Each correct quiz answer earns 20 points. Results are stored for your account in this browser."], "Қай бөлімде қиындық туындады: тіркелу, кіру, құпиясөзді ауыстыру, аккаунтты жою, файлды шифрлау, тест немесе тақырып? Қате хабарламасын құпия деректерсіз сипаттаңыз. Бетті жаңартып немесе заманауи браузерде ашып көріңіз.": ["В каком разделе проблема: регистрация, вход, смена пароля, удаление аккаунта, шифрование, тест или тема? Опишите ошибку без личных данных. Попробуйте обновить страницу или открыть ее в современном браузере.", "Which section is causing trouble: registration, login, changing a password, deleting an account, encryption, quiz or theme? Describe the error without private information. Try refreshing or opening the site in a modern browser."]};
+Object.assign(translations,{"CyberSafe — басты бет": ["CyberSafe — главная страница", "CyberSafe — home page"], "Басты мәзір": ["Главное меню", "Main menu"], "Қолжетімділік": ["Доступность", "Accessibility"], "🔊 Дауыстық режим": ["🔊 Голосовой режим", "🔊 Voice mode"], "Бетті оқу": ["Читать страницу", "Read page"], "Оқуды тоқтату": ["Остановить чтение", "Stop reading"], "Дауыстық режим қосылды.": ["Голосовой режим включен.", "Voice mode is on."], "Дауыстық режим өшірілді.": ["Голосовой режим выключен.", "Voice mode is off."], "Бұл браузерде дауыстап оқу қолжетімсіз.": ["В этом браузере озвучивание недоступно.", "Read aloud is unavailable in this browser."], "Таңдалған тілдің дауысы табылмады. Құрылғының тіл баптауларын тексеріңіз.": ["Голос для выбранного языка не найден. Проверьте языковые настройки устройства.", "No voice for this language was found. Check your device language settings."], "Дауыстап оқу орындалмады.": ["Не удалось озвучить текст.", "Could not read aloud."], "Оқу тоқтатылды.": ["Чтение остановлено.", "Reading stopped."], "Батырма": ["Кнопка", "Button"], "Енгізу өрісі": ["Поле ввода", "Input field"], "Таңдау тізімі": ["Список выбора", "Selection list"], "Белгіленді": ["Отмечено", "Checked"], "Белгіленбеді": ["Не отмечено", "Not checked"], "Тіл": ["Язык", "Language"], "Қазақша": ["Қазақша", "Қазақша"]});
+let language='kk';
+try{language=localStorage.getItem('cybersafeLanguage')||'kk'}catch{}
+if(!['kk','ru','en'].includes(language))language='kk';
+const originals=new WeakMap();
+Object.assign(translations,{"HTML веб-беттің құрылымын анықтайды, CSS көрінісін безендіреді, JavaScript әрекеттерді басқарады.": ["HTML задаёт структуру страницы, CSS отвечает за внешний вид, JavaScript — за взаимодействие.", "HTML structures a page, CSS styles it, and JavaScript adds behavior."], "Python — оқуға жеңіл бағдарламалау тілі. Айнымалы мәнді сақтайды, функция қайталанатын әрекетті орындайды. Мысалы: print(2 + 3) нәтижесі 5.": ["Python — язык программирования. Переменные хранят значения, функции выполняют повторяемые действия. Например, print(2 + 3) выводит 5.", "Python is a programming language. Variables store values and functions perform reusable tasks. For example, print(2 + 3) outputs 5."], "JavaScript веб-бетке интерактивтілік береді. Батырма басылғанда оқиға өңдеушісі іске қосылады.": ["JavaScript добавляет интерактивность веб-странице. При нажатии кнопки запускается обработчик события.", "JavaScript adds interactivity to web pages. Clicking a button triggers an event handler."], "Алгоритм — мәселені шешуге арналған реттелген қадамдар тізбегі. Мысалы, екі санды қосу: сандарды алу, қосу, нәтижені шығару.": ["Алгоритм — последовательность шагов для решения задачи. Например, получить два числа, сложить их, вывести результат.", "An algorithm is an ordered sequence of steps for solving a problem, such as receiving two numbers, adding them, and displaying the result."], "Жасанды интеллект деректердегі заңдылықтарды үйреніп, мәтін, сурет немесе болжам жасай алады. Жауаптары қате болуы мүмкін, сондықтан маңызды ақпаратты тексеріңіз.": ["ИИ учится закономерностям в данных и может создавать текст, изображения или прогнозы. Его ответы могут быть ошибочными; проверяйте важные сведения.", "AI learns patterns in data and can generate text, images or predictions. It can make mistakes; verify important information."], "Пайыз — санның жүзден бір бөлігі. Санның p пайызын табу үшін оны p/100-ге көбейтіңіз. Мысалы, 200-дің 15%-ы 30.": ["Процент — сотая доля числа. Чтобы найти p процентов, умножьте число на p/100. Например, 15% от 200 — 30.", "A percent is one hundredth. To find p percent of a number, multiply by p/100. For example, 15% of 200 is 30."], "Фотосинтез кезінде өсімдік жарық энергиясын пайдаланып, су мен көмірқышқыл газынан органикалық заттар түзеді және оттек бөледі.": ["При фотосинтезе растения используют свет, воду и углекислый газ для образования органических веществ и выделяют кислород.", "Photosynthesis uses light energy to convert water and carbon dioxide into organic compounds and releases oxygen."], "Гравитация — массасы бар денелердің өзара тартылуы. Жердің тартылысы заттарды жерге бағыттайды және Айдың орбитасына әсер етеді.": ["Гравитация — взаимное притяжение тел с массой. Земное притяжение направляет предметы к Земле и влияет на орбиту Луны.", "Gravity is attraction between masses. Earth's gravity pulls objects toward it and affects the Moon's orbit."], "HTTPS браузер мен сервер арасындағы байланысты шифрлайды. Бірақ HTTPS сайттың адал екенін дәлелдемейді: доменді де тексеріңіз.": ["HTTPS шифрует соединение между браузером и сервером, но не гарантирует честность сайта. Проверяйте доменное имя.", "HTTPS encrypts the browser-server connection, but does not prove a site is trustworthy. Check the domain too."], "Cookie — браузерде сақталатын шағын дерек. Ол сессия мен баптауларды есте сақтауы мүмкін. Қажетсіз бақылау cookie-файлдарын браузер баптауларында шектеуге болады.": ["Cookie — небольшой фрагмент данных в браузере для сессий и настроек. Ненужные отслеживающие cookie можно ограничить в настройках браузера.", "A cookie is a small piece of browser data for sessions and preferences. You can limit unnecessary tracking cookies in browser settings."], "Антивирус зиянды бағдарламаларды анықтауға көмектеседі. Оны жаңартып, күмәнді файлдарды ашпаңыз және резервтік көшірме жасаңыз.": ["Антивирус помогает обнаруживать вредоносные программы. Обновляйте его, не открывайте подозрительные файлы и делайте резервные копии.", "Antivirus helps detect malware. Keep it updated, avoid suspicious files and maintain backups."], "Цифрлық із — интернеттегі әрекеттеріңізден қалатын деректер. Жариялау алдында жеке ақпаратты тексеріп, құпиялылық баптауларын қолданыңыз.": ["Цифровой след — данные, остающиеся после ваших действий в интернете. Проверяйте личную информацию перед публикацией и используйте настройки приватности.", "A digital footprint is data left by online activity. Review personal information before posting and use privacy settings."], "Қорлайтын хабарламаларға жауап бермей, оларды сақтап, бұғаттап, шағымдануға болады. Сенімді ересек адамға айтыңыз.": ["Не отвечайте на травлю, сохраните сообщения, заблокируйте отправителя и пожалуйтесь. Расскажите доверенному взрослому.", "Avoid engaging with bullying, save the messages, block and report the sender, and tell a trusted adult."], "Дауыстық режимді қосып, Бетті оқу батырмасын басыңыз. Қолжетімді дауыс құрылғының тіл баптауларына байланысты.": ["Включите голосовой режим и нажмите «Читать страницу». Доступные голоса зависят от языковых настроек устройства.", "Enable voice mode and choose Read page. Available voices depend on your device language settings."], "Оқуыңызға сәттілік! Тағы сұрақ болса, жазыңыз.": ["Пожалуйста! Если есть другие вопросы, задавайте.", "You're welcome! Feel free to ask another question."], "Бұл сұрақ бойынша жергілікті көмекшінің ақпараты шектеулі. Сұрағыңызды нақтылап көріңіз немесе толық жауап алу үшін онлайн ИИ режимін қосыңыз.": ["В локальной базе пока нет точного ответа на этот вопрос. Уточните вопрос или подключите онлайн-ИИ для полноценного ответа.", "The local assistant has limited information on this question. Please clarify it or connect online AI for a full answer."], "Чатқа құпия деректерді жазбаңыз. Онлайн режимде хабарламалар ИИ сервисіне жіберіледі.": ["Не отправляйте секретные данные. В онлайн-режиме сообщения передаются ИИ-сервису.", "Do not share secrets. In online mode, messages are sent to the AI service."]});
+Object.assign(translations,{"Құпиясөзді көрсету немесе жасыру": ["Показать или скрыть пароль", "Show or hide password"], "Көрсету": ["Показать", "Show"], "Жасыру": ["Скрыть", "Hide"], "Құпиясөз деңгейі:": ["Надёжность пароля:", "Password strength:"], "Құпиясөз енгізіңіз": ["Введите пароль", "Enter a password"], "Өте әлсіз": ["Очень слабый", "Very weak"], "Әлсіз": ["Слабый", "Weak"], "Орташа": ["Средний", "Medium"], "Күшті": ["Сильный", "Strong"], "Өте күшті": ["Очень сильный", "Very strong"], "Ұзын әрі бірегей құпиясөз таңдаңыз.": ["Выбирайте длинный и уникальный пароль.", "Choose a long, unique password."], "Құпиясөздер сәйкес келеді.": ["Пароли совпадают.", "Passwords match."], "Құпиясөздер сәйкес келмейді.": ["Пароли не совпадают.", "Passwords do not match."], "Құпиясөзді қайталаңыз.": ["Повторите пароль.", "Repeat the password."], "Бұл тек шамамен бағалау.": ["Это приблизительная оценка.", "This is an approximate estimate."]});
+Object.assign(translations,{"👤 Жеке кабинет": ["👤 Личный кабинет", "👤 My profile"], "Жеке кабинет": ["Личный кабинет", "My profile"], "ПРОФИЛЬ": ["ПРОФИЛЬ", "PROFILE"], "Аватарыңызды және өзіңіз туралы ақпаратты өзгертіңіз.": ["Измените аватарку и информацию о себе.", "Edit your avatar and information about yourself."], "Профиль аватары": ["Аватар профиля", "Profile avatar"], "JPG, PNG немесе WebP. 5 МБ дейін.": ["JPG, PNG или WebP. До 5 МБ.", "JPG, PNG or WebP. Up to 5 MB."], "Аватарды таңдау": ["Выбрать аватарку", "Choose avatar"], "Аватарды алып тастау": ["Удалить аватарку", "Remove avatar"], "Өзім туралы": ["О себе", "About me"], "Барлық өрістер міндетті емес. Ақпарат тек осы браузерде сақталады. Мекенжай, телефон, құпиясөз сияқты жеке деректерді жазбаңыз.": ["Все поля необязательны. Данные сохраняются только в этом браузере. Не указывайте адрес, телефон, пароль и другие личные данные.", "All fields are optional. Data is saved only in this browser. Do not enter your address, phone number, password or other private details."], "Көрсетілетін есім немесе лақап ат": ["Имя или никнейм", "Display name or nickname"], "Лақап атыңыз": ["Ваш никнейм", "Your nickname"], "Қызығушылықтар": ["Интересы", "Interests"], "Мысалы: бағдарламалау, музыка": ["Например: программирование, музыка", "For example: coding, music"], "Қысқаша өзіңіз туралы": ["Кратко о себе", "Short bio"], "Өзіңіз туралы бірнеше сөз": ["Несколько слов о себе", "A few words about yourself"], "Профильді сақтау": ["Сохранить профиль", "Save profile"], "Өзгерістерден бас тарту": ["Отменить изменения", "Discard changes"], "Профиль сақталды.": ["Профиль сохранён.", "Profile saved."], "Өзгерістерден бас тартылды.": ["Изменения отменены.", "Changes discarded."], "Аватар таңдалды. Өзгерістерді сақтаңыз.": ["Аватарка выбрана. Сохраните изменения.", "Avatar selected. Save your changes."], "Аватар алынды. Өзгерістерді сақтаңыз.": ["Аватарка удалена. Сохраните изменения.", "Avatar removed. Save your changes."], "5 МБ-тан аспайтын JPG, PNG немесе WebP суретін таңдаңыз.": ["Выберите изображение JPG, PNG или WebP размером до 5 МБ.", "Choose a JPG, PNG or WebP image up to 5 MB."], "Суретті ашу мүмкін болмады.": ["Не удалось открыть изображение.", "Could not open the image."], "Профиль сақталмады. Браузер жадының қолжетімділігін тексеріңіз.": ["Не удалось сохранить профиль. Проверьте доступность хранилища браузера.", "Could not save the profile. Check browser storage availability."]});
+const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);
+let theme=store.get('cybersafeTheme')==='light'?'light':'dark';
+function setTheme(value){theme=value==='light'?'light':'dark';document.documentElement.dataset.theme=theme;store.set('cybersafeTheme',theme);document.querySelectorAll('.theme-select').forEach(el=>el.value=theme);}
+document.querySelectorAll('.theme-select').forEach(el=>el.addEventListener('change',()=>setTheme(el.value)));setTheme(theme);
+function translate(s){
+ if(language==='kk')return s;
+ const idx=language==='ru'?0:1;
+ if(translations[s])return translations[s][idx];
+ return s.replace(new RegExp(keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'),k=>translations[k][idx]);
+}
+function localize(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while(n=walker.nextNode()){
+ if(n.parentElement.closest('script,style,.language-select,.ai-msg.user,.ai-generated,#userChip'))continue;
+ let old=originals.get(n);
+ if(!old||n.nodeValue!==old.last)old={source:n.nodeValue};
+ let next=translate(old.source);old.last=next;originals.set(n,old);
+ if(n.nodeValue!==next)n.nodeValue=next;
+ }
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
+ for(const a of ['placeholder','aria-label'])if(el.hasAttribute(a)){
+ const k='data-original-'+a;if(!el.hasAttribute(k))el.setAttribute(k,el.getAttribute(a));
+ el.setAttribute(a,translate(el.getAttribute(k)));
+ }
+ });
+ document.documentElement.lang=language;
+ document.querySelectorAll('.language-select').forEach(el=>el.value=language);
+}
+const observer=new MutationObserver(()=>{observer.disconnect();localize();observer.observe(document.body,{childList:true,subtree:true,characterData:true});});
+document.querySelectorAll('.language-select').forEach(el=>el.addEventListener('change',()=>{
+ language=el.value;try{localStorage.setItem('cybersafeLanguage',language)}catch{}
+ observer.disconnect();localize();observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+}));
+localize();observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+</script><style>
+button.brand{background:transparent!important;color:var(--text)!important;padding:4px;border-radius:12px;text-align:left;flex-shrink:0}button.brand:hover{background:var(--panel2)!important}.access-controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.access-controls button{font-size:13px;padding:8px 11px}.voice-toggle[aria-pressed="true"]{outline:2px solid var(--cyan);outline-offset:2px}.voice-status{flex-basis:100%;min-height:0}.voice-status:empty{display:none}.modal .access-controls{margin:0 0 15px}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}.nav .access-controls{width:100%}.section h1,.section h2{scroll-margin-top:20px}@media(max-width:760px){.access-controls button{font-size:12px}.nav{gap:7px}}
+</style><script>
+(()=>{
+ const supported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+ const synth=supported?window.speechSynthesis:null;
+ const locales={kk:'kk-KZ',ru:'ru-RU',en:'en-US'};
+ const toggles=[...document.querySelectorAll('.voice-toggle')];
+ let enabled=store.get('cybersafeVoiceMode')==='1',generation=0,timer=null,activeUtterance=null;
+ const status=text=>document.querySelectorAll('.voice-status').forEach(e=>{if(e.textContent!==text)e.textContent=text;});
+ function sync(){toggles.forEach(b=>b.setAttribute('aria-pressed',String(enabled)));}
+ function stop(){generation++;clearTimeout(timer);if(synth)synth.cancel();activeUtterance=null;}
+ function clean(s){return (s||'').replace(/[\u{1F300}-\u{1FAFF}]/gu,'').replace(/\s+/g,' ').trim();}
+ function speak(text){
+  stop();text=clean(text);if(!text)return;
+  if(!supported){status('Бұл браузерде дауыстап оқу қолжетімсіз.');return;}
+  const locale=locales[language],voices=synth.getVoices(),voice=voices.find(v=>v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===language);
+  status(voices.length&&!voice?'Таңдалған тілдің дауысы табылмады. Құрылғының тіл баптауларын тексеріңіз.':'');
+  const parts=text.match(/[^.!?。]+[.!?。]*|[.!?。]+/g)||[text];
+  const chunks=[];for(const part of parts){let rest=part.trim();while(rest.length>220){let n=rest.lastIndexOf(' ',220);if(n<40)n=220;chunks.push(rest.slice(0,n));rest=rest.slice(n).trim();}if(rest)chunks.push(rest);}
+  const token=generation;let i=0;
+  function next(){if(token!==generation||i>=chunks.length){if(token===generation)activeUtterance=null;return;}const u=new SpeechSynthesisUtterance(chunks[i++]);activeUtterance=u;u.lang=locale;u.rate=0.95;if(voice)u.voice=voice;u.onend=next;u.onerror=e=>{if(token===generation&&e.error!=='interrupted'&&e.error!=='canceled'){activeUtterance=null;status('Дауыстап оқу орындалмады.');}};synth.speak(u);}
+  next();
+ }
+ function visible(el){return !!(el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');}
+ function scope(){return document.querySelector('#aiPanel.open')|| (document.body.classList.contains('auth-locked')||document.querySelector('#authModal.show')?document.querySelector('#authModal .modal'):document.querySelector('.section.active'));}
+ function name(el){if(!el)return '';return clean(el.getAttribute('aria-label')|| (el.labels&&[...el.labels].map(l=>l.innerText).join(' '))|| (el.tagName==='SELECT'?el.selectedOptions[0]?.textContent:'') || el.getAttribute('placeholder')||el.innerText||'');}
+ function readPage(){localize();const area=scope();if(!area)return;const clone=area.cloneNode(true); // never read input values, account identity, or user chat messages
+  const source=[...area.querySelectorAll('*')],copy=[...clone.querySelectorAll('*')];source.forEach((e,i)=>{if(!visible(e)||e.matches('.access-controls,.ai-msg.user,#userChip,script,style,input,textarea,.ai-compose,.ai-tools,.hero-art'))copy[i].remove();});
+  // A detached clone uses textContent; insert boundaries for structural elements.
+  clone.querySelectorAll('h1,h2,h3,p,button,label,.lesson,.stat,.notice,.quiz-question,.ai-msg,.eyebrow,li').forEach(e=>e.append(document.createTextNode('. ')));
+  speak(clone.textContent);
+ }
+ function later(text){clearTimeout(timer);timer=setTimeout(()=>{localize();speak(typeof text==='function'?text():text);},90);}
+ function focusName(e){let label=name(e);if(e.tagName==='BUTTON')return label+'. '+translate('Батырма');if(e.tagName==='SELECT')return label+'. '+clean(e.selectedOptions[0]?.textContent)+'. '+translate('Таңдау тізімі');if(e.matches('input[type=checkbox]'))return label+'. '+translate(e.checked?'Белгіленді':'Белгіленбеді');if(e.matches('input,textarea'))return label+'. '+translate('Енгізу өрісі');return label;}
+ toggles.forEach(b=>b.addEventListener('click',()=>{enabled=!enabled;store.set('cybersafeVoiceMode',enabled?'1':'0');sync();stop();if(enabled){speak(translate('Дауыстық режим қосылды.')+' '+name(scope()?.querySelector('h1,h2,.ai-head strong')));}else status('Дауыстық режим өшірілді.');}));
+ document.querySelectorAll('.voice-read').forEach(b=>b.addEventListener('click',readPage));
+ document.querySelectorAll('.voice-stop').forEach(b=>b.addEventListener('click',()=>{stop();status('Оқу тоқтатылды.');}));
+ document.addEventListener('focusin',e=>{if(!enabled||e.target.closest('.access-controls'))return;if(e.target.matches('button,input,select,textarea,a,h1,h2,[tabindex="-1"]'))later(()=>focusName(e.target));});
+ document.addEventListener('change',e=>{if(e.target.matches('.language-select')){stop();status('');if(enabled)later(()=>translate('Дауыстық режим қосылды.')+' '+name(scope()?.querySelector('h1,h2,.ai-head strong')));}else if(enabled&&e.target.matches('select,input[type=checkbox]'))later(()=>focusName(e.target));});
+ // Make the current tab and its heading available to keyboard/screen-reader users.
+ function markTab(){const section=document.querySelector('.section.active');document.querySelectorAll('nav [data-tab]').forEach(b=>{if(b.dataset.tab===section?.id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+ document.querySelectorAll('nav [data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{markTab();const heading=document.querySelector('.section.active h1,.section.active h2');if(heading&&visible(heading)){heading.tabIndex=-1;heading.focus({preventScroll:true});}}));
+ document.querySelectorAll('#nextBtn,#againBtn,#restartBtn').forEach(b=>b.addEventListener('click',()=>{if(enabled)later(()=>visible(document.querySelector('#quizDone'))?document.querySelector('#quizDone').innerText:document.querySelector('#question').innerText+' '+document.querySelector('#answers').innerText);}));
+ // Announce feedback and completed assistant replies, not typed messages or passwords.
+ const liveIds=['feedback','authError','encryptMsg','decryptMsg','changeMsg','deleteMsg','profileMsg','aiMessages'];
+ const previous=new Map();const watcher=new MutationObserver(()=>{if(!enabled)return;for(const id of liveIds){const el=document.getElementById(id);if(!visible(el))continue;let text=id==='aiMessages'?el.querySelector('.ai-msg.bot:last-child:not(.pending)')?.textContent||'':el.textContent;if(!text||text===previous.get(id)){if(!text)previous.delete(id);continue;}previous.set(id,text);later(()=>id==='aiMessages'?el.querySelector('.ai-msg.bot:last-child:not(.pending)')?.textContent||'':el.textContent);}});
+ liveIds.forEach(id=>{const el=document.getElementById(id);if(el){previous.set(id,id==='aiMessages'?el.querySelector('.ai-msg.bot:last-child')?.textContent:el.textContent);watcher.observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&synth?.speaking)stop();});
+ window.addEventListener('pagehide',stop);markTab();sync();if(!supported)status('Бұл браузерде дауыстап оқу қолжетімсіз.');else synth.getVoices();
+})();
+</script><style>
+.password-wrap{display:flex;align-items:stretch;gap:7px;min-width:0}.password-wrap input{flex:1;min-width:0;width:100%}.password-visibility{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;padding:8px 10px;font-size:12px;white-space:nowrap;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important}.password-visibility svg{width:18px;height:18px;flex-shrink:0}.password-visibility .eye-slash{display:none}.password-visibility[aria-pressed=true] .eye-slash{display:block}.password-info{display:grid;gap:5px;font-size:12px;color:var(--muted)}.password-info strong{color:var(--text)}.password-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.password-bars span{height:5px;border-radius:4px;background:var(--line)}.password-info[data-level="1"],.password-info[data-level="2"]{--strength:var(--red)}.password-info[data-level="3"]{--strength:var(--yellow)}.password-info[data-level="4"],.password-info[data-level="5"]{--strength:var(--green)}.password-bars span.filled{background:var(--strength)}.password-info[data-level]:not([data-level="0"]) strong{color:var(--strength)}.password-match[data-match="yes"]{color:var(--green)}.password-match[data-match="no"]{color:var(--red)}.password-match{font-size:12px;color:var(--muted)}
+</style><script>
+(()=>{
+ const entries=[];
+ const confirmFor={authConfirm:'authPassword',newPassConfirm:'newPass'};
+ const labels=['Құпиясөз енгізіңіз','Өте әлсіз','Әлсіз','Орташа','Күшті','Өте күшті'];
+ // Local heuristic, not a guarantee. No password is saved or transmitted by this feature.
+ function strength(value){
+  if(!value)return 0;
+  const length=Array.from(value).length;
+  const lower=/\p{Ll}/u.test(value),upper=/\p{Lu}/u.test(value),digits=/\p{N}/u.test(value),symbols=/[^\p{L}\p{N}\s]/u.test(value);
+  const variety=[lower,upper,digits,symbols].filter(Boolean).length;
+  const normalized=value.toLowerCase().trim();
+  if(length<8 || /^(.)\1+$/u.test(normalized) || /^(password|qwerty|пароль|admin|letmein|1234567890?|12345678|11111111|asdfghjkl)[\d!@#$]*$/u.test(normalized) || /^(0123456789|123456789|987654321)+$/.test(normalized))return 1;
+  if(length<10)return 2;
+  if(length>=16 && (variety>=3 || (length>=22 && new Set(normalized).size>=10)))return 5;
+  if(length>=12 && (variety>=3 || length>=16))return 4;
+  return 3;
+ }
+ function setShown(e,shown){
+  if(e.shown===shown)return;
+  e.shown=shown;e.input.type=shown?'text':'password';e.button.setAttribute('aria-pressed',String(shown));
+  e.caption.textContent=shown?'Жасыру':'Көрсету';
+ }
+ function refresh(){
+  for(const e of entries){
+   const value=e.input.value;
+   if(e.shown&&((e.lastValue && !value)||!e.input.getClientRects().length||document.hidden))setShown(e,false);
+   e.lastValue=value;
+   if(e.other){
+    const state=!value?'empty':value===e.other.value?'yes':'no';
+    if(e.state!==state){e.state=state;e.info.dataset.match=state;e.info.textContent=state==='yes'?'Құпиясөздер сәйкес келеді.':state==='no'?'Құпиясөздер сәйкес келмейді.':'Құпиясөзді қайталаңыз.';}
+   }else{
+    const level=strength(value);
+    if(e.state!==level){e.state=level;e.info.dataset.level=String(level);e.status.textContent=labels[level];e.bars.forEach((bar,i)=>bar.classList.toggle('filled',i<level));}
+   }
+  }
+ }
+ for(const input of document.querySelectorAll('input[type=password]')){
+  const wrap=document.createElement('div');wrap.className='password-wrap';input.before(wrap);wrap.append(input);
+  const button=document.createElement('button');button.type='button';button.className='secondary password-visibility';button.setAttribute('aria-label','Құпиясөзді көрсету немесе жасыру');button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls',input.id);
+  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg><span>Көрсету</span>';
+  wrap.append(button);input.spellcheck=false;input.setAttribute('autocapitalize','off');input.setAttribute('autocorrect','off');
+  const info=document.createElement('div');info.id=input.id+'Quality';info.setAttribute('aria-live','polite');info.setAttribute('aria-atomic','true');wrap.after(info);
+  input.setAttribute('aria-describedby',[input.getAttribute('aria-describedby'),info.id].filter(Boolean).join(' '));
+  const other=document.getElementById(confirmFor[input.id]);const e={input,button,caption:button.querySelector('span'),info,other,shown:false};
+  if(other){info.className='password-match';}else{
+   info.className='password-info';info.innerHTML='<div>Құпиясөз деңгейі: <strong></strong></div><div class="password-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div>Ұзын әрі бірегей құпиясөз таңдаңыз. Бұл тек шамамен бағалау.</div>';
+   e.status=info.querySelector('strong');e.bars=[...info.querySelectorAll('.password-bars span')];
+  }
+  entries.push(e);button.addEventListener('click',()=>{setShown(e,!e.shown);localize();});
+  input.addEventListener('input',()=>{refresh();localize();});input.addEventListener('change',()=>{refresh();localize();});
+ }
+ // Existing auth, form resets, and navigation may clear or hide password fields programmatically.
+ document.addEventListener('reset',()=>setTimeout(refresh,0));
+ document.addEventListener('visibilitychange',refresh);
+ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ refresh();localize();
+})();
+</script><style>
+.profile-layout{display:grid;grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);gap:16px;align-items:start}.profile-photo-card{text-align:center}.profile-photo-card .field{text-align:left}.profile-avatar,.mini-avatar{display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--panel2);border:2px solid var(--line);color:var(--text);flex-shrink:0}.profile-avatar{width:148px;height:148px;margin:0 auto 18px;font-size:58px}.mini-avatar{width:30px;height:30px;font-size:17px}.profile-avatar img,.mini-avatar img{width:100%;height:100%;object-fit:cover}.profile-shortcut{display:flex;align-items:center;gap:8px;min-width:0;max-width:230px;padding:7px 10px}.profile-shortcut #userChip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-layout textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical;min-height:100px}.profile-layout textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.profile-buttons{display:flex;gap:8px;flex-wrap:wrap}.profile-photo-card input{max-width:100%}.profile-layout input[readonly]{opacity:.8}@media(max-width:760px){.profile-layout{grid-template-columns:1fr}.profile-shortcut{max-width:100%}}
+</style><script>
+(()=>{
+ const key=u=>'cybersafeProfile:'+u;
+ const ids=['profileName','profileInterests','profileBio'];
+ let owner=null,avatar='',generation=0;
+ const get=u=>{if(!u)return {};try{return JSON.parse(store.get(key(u))||'{}')||{}}catch{return {}}};
+ const safeAvatar=value=>typeof value==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value)?value:'';
+ function paint(img,placeholder,src){img.hidden=!src;placeholder.hidden=!!src;if(src)img.src=src;else img.removeAttribute('src');}
+ function header(){const u=store.get('cybersafeCurrentUser'),p=get(u);$('userChip').textContent=u?(p.name||u):'';paint($('headerAvatar'),$('headerAvatarDefault'),safeAvatar(p.avatar));}
+ function reset(){generation++;owner=store.get('cybersafeCurrentUser');const p=get(owner);ids.forEach((id,i)=>$(id).value=owner?String(p[['name','interests','bio'][i]]||''):'');$('profileEmail').value=owner||'';avatar=safeAvatar(p.avatar);$('avatarFile').value='';$('saveProfile').disabled=false;paint($('profileAvatar'),$('profileAvatarDefault'),avatar);$('profileMsg').textContent='';$('profileMsg').className='';header();}
+ function status(text,type=''){msg($('profileMsg'),text,type);}
+ $('avatarFile').addEventListener('change',async()=>{
+  const f=$('avatarFile').files[0];if(!f||!owner)return;
+  const token=++generation,user=owner;
+  if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){$('saveProfile').disabled=false;$('avatarFile').value='';status('5 МБ-тан аспайтын JPG, PNG немесе WebP суретін таңдаңыз.','error');return;}
+  $('saveProfile').disabled=true;
+  const url=URL.createObjectURL(f);
+  try{const im=new Image();im.src=url;await im.decode();if(token!==generation||user!==store.get('cybersafeCurrentUser'))return;
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const side=Math.min(im.naturalWidth,im.naturalHeight);if(!side)throw Error('image');const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,256,256);ctx.drawImage(im,(im.naturalWidth-side)/2,(im.naturalHeight-side)/2,side,side,0,0,256,256);avatar=canvas.toDataURL('image/jpeg',0.84);paint($('profileAvatar'),$('profileAvatarDefault'),avatar);status('Аватар таңдалды. Өзгерістерді сақтаңыз.');
+  }catch{if(token===generation)status('Суретті ашу мүмкін болмады.','error');}finally{URL.revokeObjectURL(url);if(token===generation){$('saveProfile').disabled=false;$('avatarFile').value='';}}
+ });
+ $('removeAvatar').addEventListener('click',()=>{generation++;avatar='';$('avatarFile').value='';$('saveProfile').disabled=false;paint($('profileAvatar'),$('profileAvatarDefault'),'');status('Аватар алынды. Өзгерістерді сақтаңыз.');});
+ $('resetProfile').addEventListener('click',()=>{reset();status('Өзгерістерден бас тартылды.');});
+ $('profileForm').addEventListener('submit',e=>{e.preventDefault();const u=store.get('cybersafeCurrentUser');if(!u||u!==owner||!getUsers()[u]||$('saveProfile').disabled)return;
+  const p={name:$('profileName').value.trim().slice(0,50),interests:$('profileInterests').value.trim().slice(0,120),bio:$('profileBio').value.trim().slice(0,300),avatar};
+  try{localStorage.setItem(key(u),JSON.stringify(p));header();status('Профиль сақталды.');}catch{status('Профиль сақталмады. Браузер жадының қолжетімділігін тексеріңіз.','error');}
+ });
+ document.addEventListener('cybersafe-auth-change',reset);reset();
+})();
+</script><script>
+(()=>{
+const B=[
+[0,'Қоғамдық Wi-Fi арқылы банк қолданбасына кіру қауіпсіз бе?',['Иә, әрдайым','Жоқ, жеке желі немесе VPN қолданған жөн','Тек түнде','Wi-Fi-дың құпиясөзі болса'],1,'Қоғамдық желіде трафикті тыңдау мүмкін.'],
+[0,'Құпиясөзді кімге айтуға болады?',['Досқа','Банк қызметкеріне','Ешкімге','Әкімшіге'],2,'Нақты қызметкер де құпиясөзді сұрамайды.'],
+[0,'Белгісіз USB-флешканы тапсаңыз не істейсіз?',['Компьютерге қосамын','Қоспаймын','Достарға көрсетемін','Поштамен жіберемін'],1,'USB арқылы зиянды бағдарлама тарауы мүмкін.'],
+[0,'Бағдарламаны қайдан жүктеген дұрыс?',['Кез келген торрент','Ресми сайт немесе дүкен','Хаттағы сілтеме','Жарнама баннері'],1,'Ресми көздер қауіпті аз.'],
+[0,'Жүйені жаңарту не үшін керек?',['Осалдықтарды жабу','Түсін өзгерту','Жарнама көру','Интернетті баяулату'],0,'Жаңартулар белгілі осалдықтарды түзетеді.'],
+[0,'Резервтік көшірме не үшін керек?',['Деректі жоғалтудан сақтау','Жылдамдық үшін','Вирус тарату','Құпиясөз көрсету'],0,'Шифрлаушы вирустан да құтқарады.'],
+[0,'ЖСН мен мекенжайды әлеуметтік желіде жариялау?',['Қауіпсіз','Қауіпті: алаяқтар пайдалана алады','Міндетті','Достарға ғана — қауіпсіз'],1,'Жеке деректер жеке басты ұрлауға пайдаланылады.'],
+[0,'Қайсысы ең күшті құпиясөз?',['qwerty','12345','Tk7!rM9#vQ2$xL','Алма2020'],2,'Ұзын және кездейсоқ символдар күшті.'],
+[1,'Сілтеменің нақты доменін қалай көруге болады?',['Үстіне тінтуірді апару','Басып көру','Достан сұрау','Мәтініне сену'],0,'Көрінетін мәтін нақты мекенжайдан өзгеше болуы мүмкін.'],
+[1,'Құпиясөз менеджері не береді?',['Әр сервиске бірегей құпиясөз сақтайды','Интернетті жылдамдатады','Вирусты жояды','Файлды сығады'],0,'Қайталанатын құпиясөзден құтқарады.'],
+[1,'Смишинг дегеніміз не?',['SMS арқылы фишинг','Файл сығу','Принтер қатесі','Желі кабелі'],0,'SMS + phishing.'],
+[1,'MFA-ның ең сенімді түрі қайсы?',['SMS коды','Аппараттық кілт немесе аутентификатор қолданба','Туған күн','Құпия сұрақ'],1,'SMS-ті SIM-алмастыру арқылы ұстауға болады.'],
+[1,'HTTPS сайттың сенімді екенін білдіре ме?',['Иә, толық','Жоқ, тек байланыс шифрланады','Тек .com үшін','Тек қызыл түсті құлып'],1,'Фишинг сайттар да HTTPS қолданады.'],
+[1,'Әлеуметтік инженерия дегеніміз не?',['Адам психологиясын пайдаланып алдау','Желі кабелін жинау','Сервер баптау','Диск тазалау'],0,'Шабуыл адамға бағытталады.'],
+[1,'Хэш пен шифрлаудың айырмасы?',['Хэш бір бағытты, шифрлауды кері ашуға болады','Айырмасы жоқ','Хэш кері ашылады','Шифрлау бір бағытты'],0,'Құпиясөз хэш күйінде сақталады.'],
+[1,'Құпиясөз ағып кеткені белгілі болса не істейсіз?',['Бірден ауыстырамын, 2FA қосамын','Күтемін','Ештеңе істемеймін','Бір жылдан кейін ауыстырамын'],0,'Сол құпиясөзді басқа жерде де ауыстырыңыз.'],
+[2,'PBKDF2 не үшін қолданылады?',['Құпиясөзден кілт жасап, бұзуды қиындату','Суретті сығу','Желіні жылдамдату','Файл атын өзгерту'],0,'Көп итерация брутфорсты баяулатады.'],
+[2,'AES-GCM-нің артықшылығы қандай?',['Аутентификацияланған шифрлау: өзгеріс анықталады','Кілтсіз жұмыс істейді','Тек мәтінмен жұмыс','Баяу болуы'],0,'GCM тегі деректің бұзылғанын көрсетеді.'],
+[2,'AES-GCM-де бір кілтпен nonce қайталанса не болады?',['Ештеңе','Қауіпсіздік бұзылады','Жылдамдайды','Файл кішірейеді'],1,'Nonce әр шифрлауда бірегей болуы тиіс.'],
+[2,'XSS шабуылы дегеніміз не?',['Сайтқа зиянды скрипт енгізу','Желіні үзу','Диск тазалау','Қуат өшіру'],0,'Қорғаныс: шығысты экрандау, CSP.'],
+[2,'SQL-injection-нан қорғаудың негізгі тәсілі?',['Параметрленген сұраныстар','Қара фон','Ұзын URL','Cookie өшіру'],0,'Деректер мен команда бөлек беріледі.'],
+[2,'Брутфорстан қорғау үшін не істеу керек?',['Әрекет санын шектеу','Қысқа құпиясөз','Лимитсіз кіру','Қатені толық көрсету'],0,'Rate limiting және блоктау.'],
+[2,'Zero-day осалдық дегеніміз не?',['Әзірлеуші әлі білмейтін, патчсыз осалдық','Бір күндік вирус','Жаңартылған бағдарлама','Ескі ОЖ'],0,'Түзету әлі жоқ.'],
+[2,'API құпия кілтті қайда сақтау керек?',['Серверде (құпия айнымалыда)','HTML ішінде','JS файлында','URL-де'],0,'Клиенттегі кодты кез келген адам көреді.']];
+window.curLevel='mix';
+function pick(l){let p=l==='mix'?B.slice():B.filter(x=>x[0]==l);p.sort(()=>Math.random()-.5);if(l==='mix')p=p.slice(0,10);return p.map(x=>{const o=x[2].map((t,i)=>[t,i]).sort(()=>Math.random()-.5);return{q:x[1],a:o.map(e=>e[0]),c:o.findIndex(e=>e[1]===x[3]),why:x[4],pts:100/p.length}})}
+function setLvl(l){window.curLevel=l;questions.length=0;questions.push(...pick(l));restart()}
+$('lvl').onchange=e=>setLvl(e.target.value);setLvl('mix');
+// Фишинг симуляторы
+const M=[
+['support@kaspi-secure-login.com','Картаңыз бұғатталды! 15 минутта http://kaspi-verify.xyz сілтемесінде растаңыз.',1,'Жалған домен, асықтыру, деректі сілтемеде сұрау.'],
+['noreply@university.edu','Сабақ кестесі өзгерді. Жаңа кестені өз кабинетіңізде (сайтты өзіңіз ашып) қараңыз.',0,'Сілтемесіз, құпия сұрамайды, шұғыл емес.'],
+['SMS: +7 700 ...','Құттықтаймыз! 500 000 ₸ ұттыңыз. Алу үшін 2 000 ₸ комиссия төлеңіз.',1,'Алдын ала төлем сұрау — классикалық алаяқтық.'],
+['it-help@company-support.net','Парольіңіздің мерзімі бітті. Жауап ретінде ағымдағы парольді жіберіңіз.',1,'IT-қызметі парольді поштамен сұрамайды.'],
+['SMS: Банк','Кіру коды: 482913. Ешкімге бермеңіз. Сұрамаған болсаңыз, елемеңіз.',0,'Кодты сіз сұраған кезде келетін қалыпты хабарлама.'],
+['director@company-mail.co','Шұғыл! Қазір 5 сыйлық картасын алып, кодтарын маған жіберіңіз. Құпия сақтаңыз.',1,'Басшының атынан шұғыл және құпия төлем сұрау.']];
+let pi=0,ps=0,pd=false;
+function phShow(){pd=false;const m=M[pi];$('phCount').textContent=(pi+1)+' / '+M.length;$('phScore').textContent=ps+' дұрыс';$('phBar').style.width=(pi/M.length*100)+'%';
+ $('phMsg').innerHTML='';const a=document.createElement('strong');a.textContent='Кімнен: '+m[0];const b=document.createElement('div');b.textContent=m[1];$('phMsg').append(a,b);$('phFb').innerHTML='';$('phNext').classList.add('hidden');$('phBtns').classList.remove('hidden')}
+function phAns(v){if(pd)return;pd=true;const ok=v===M[pi][2];if(ok)ps++;$('phScore').textContent=ps+' дұрыс';$('phFb').innerHTML='<div class="notice'+(ok?'':' error')+'">'+(ok?'Дұрыс! ':'Қате. ')+(M[pi][2]?'Бұл фишинг. ':'Бұл сенімді. ')+M[pi][3]+'</div>';$('phNext').textContent=pi===M.length-1?'Нәтиже':'Келесі →';$('phNext').classList.remove('hidden')}
+$('phY').onclick=()=>phAns(1);$('phN').onclick=()=>phAns(0);
+$('phNext').onclick=function f(){if(pi<M.length-1){pi++;phShow();return}
+ const k='cybersafePhish:'+(store.get('cybersafeCurrentUser')||'guest');store.set(k,String(Math.max(ps,+store.get(k)||0)));
+ $('phMsg').textContent='Нәтиже: '+ps+' / '+M.length;$('phBtns').classList.add('hidden');$('phFb').innerHTML='';$('phNext').textContent='Қайта бастау';
+ $('phNext').onclick=()=>{pi=0;ps=0;$('phNext').onclick=f;phShow()};renderResults()};
+phShow();
+// График және жетістіктер
+function chart(){const a=getResults().slice(-10),box=$('chartBox');if(!a.length){box.innerHTML='<p class="muted">Деректер жоқ: алдымен тест тапсырыңыз.</p>';return}
+ const w=40,h=140;let g='';a.forEach((r,i)=>{const v=Math.max(0,Math.min(100,+r.score||0)),bh=v/100*h;g+='<rect x="'+(i*w+8)+'" y="'+(h-bh+10)+'" width="26" height="'+bh+'" rx="5" fill="var(--cyan)"/><text x="'+(i*w+21)+'" y="'+(h-bh+4)+'" text-anchor="middle" font-size="11" fill="var(--text)">'+v+'</text>'});
+ box.innerHTML='<div style="overflow-x:auto"><svg role="img" aria-label="Соңғы тест нәтижелері" width="'+(a.length*w+16)+'" height="'+(h+16)+'">'+g+'</svg></div>'}
+function badges(){const a=getResults(),best=a.reduce((m,r)=>Math.max(m,r.score),0),ph=+store.get('cybersafePhish:'+(store.get('cybersafeCurrentUser')||'guest'))||0;
+ const L=[['🥇 Алғашқы қадам','Бірінші тестті аяқтау',a.length>=1],['💯 Мінсіз','Тестте 100 ұпай',best>=100],['🔥 Тұрақты','5 тест тапсыру',a.length>=5],['🧠 Сарапшы','Күрделі деңгейде 80+',a.some(r=>r.level==='2'&&r.score>=80)],['🎣 Фишингті тұтқыш','Симуляторда 6/6',ph>=6]];
+ $('badges').innerHTML='';L.forEach(x=>{const d=document.createElement('div');d.className='stat';d.style.opacity=x[2]?1:.4;const s=document.createElement('strong');s.textContent=x[0];const p=document.createElement('span');p.textContent=x[1]+(x[2]?' ✓':' 🔒');d.append(s,p);$('badges').appendChild(d)})}
+const rr=renderResults;renderResults=function(){rr();chart();badges()};renderResults();
+})();
+</script>
+</body></html>
